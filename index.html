@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="nb"><head><meta charset="utf-8">
+<meta name="versjon" content="eac38573">
 <title>Veggplanen min</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,6 +27,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 #nav [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}
 .day .t{margin-left:auto;flex:none;font-size:15px;text-align:right}.day.now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .fut .box{border-style:dashed;opacity:.55}.fut .gl{opacity:.55}
+#now{position:relative}#ur{position:absolute;right:32px;top:98px;font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;margin:0}.tett #ur{font-size:40px}
 #note{font-size:17px;padding-top:6px}
 #list{flex:1;display:flex;flex-direction:column;margin-top:12px}
 .row{flex:1;min-height:62px;max-height:112px;display:flex;align-items:center;width:100%;border-top:1.5px solid var(--d);padding:8px 0}
@@ -35,10 +37,10 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 .box svg{width:28px;height:28px;fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 [aria-pressed=true]>.box{background:var(--c);border-color:var(--c)}
 [aria-pressed=true]>.box svg{opacity:1}
-.lm{flex:1;display:flex;align-items:center;min-height:46px}.lc{flex:none;display:flex;flex-direction:column}
-.lc #clk{min-height:46px;min-width:96px;font-size:15px;font-variant-numeric:tabular-nums}.lc button{background:var(--d);border-radius:9px;min-height:32px;padding:0 12px;font-size:14px;text-align:center}.lc [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}.fut .lc{opacity:.55}
+.lm{flex:1;display:flex;align-items:center;min-height:46px}.lc{flex:none;display:flex}
+.lc #clk{min-height:46px;min-width:96px;font-size:15px;font-variant-numeric:tabular-nums}.lc button{background:var(--d);border-radius:9px;min-height:42px;padding:0 11px;font-size:14px;text-align:center}.lc [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}.fut .lc{opacity:.55}
 .kg>div{flex:1;text-align:center}.kg p{display:flex;align-items:center;justify-content:center;margin:0}.kg b{min-width:30px}.kg button{width:38px;height:38px;text-align:center;font-size:24px;font-weight:700}.kg small{line-height:1.05;font-size:13px}
-.tett h1{font-size:42px}.tett .row{min-height:44px;padding:1px 0}.tett .row b{font-size:19px;line-height:1.15}.tett .row small{font-size:14px;line-height:1.15}.tett .box{width:38px;height:38px}.tett .lc #clk{min-height:40px}
+.tett h1{font-size:40px}.tett .links{margin-top:0}.tett .link{min-height:32px}.tett .row{min-height:42px;padding:0}.tett .row b{font-size:19px;line-height:1.15}.tett .row small{font-size:14px;line-height:1.15}.tett .box{width:38px;height:38px}.tett .lc #clk{min-height:40px}
 .cups{justify-content:space-between;gap:10px}.gl{display:flex;flex:none}
 .gl button{width:36px;height:46px;display:grid;place-items:center}.gl i{width:26px;height:36px;border:3px solid var(--b);border-top-width:0;border-radius:3px 3px 9px 9px}
 .fr .gl i{width:32px;height:32px;border-top-width:3px;border-radius:50%}
@@ -48,7 +50,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 .link{min-height:44px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
 </style>
 <main>
-<section id="now"><div id="nav"><button data-nav="-1">I går</button><button data-nav="0">I dag</button><button data-nav="1">I morgen</button><button data-nav="w0">Denne uka</button><button data-nav="w1">Neste uke</button></div><p id="date"></p><h1 id="day"></h1><p id="note" role="status">Henter planen …</p>
+<section id="now"><div id="nav"><button data-nav="-1">I går</button><button data-nav="0">I dag</button><button data-nav="1">I morgen</button><button data-nav="w0">Denne uka</button><button data-nav="w1">Neste uke</button></div><p id="date"></p><h1 id="day"></h1><p id="ur" aria-hidden="true"></p><p id="note" role="status">Henter planen …</p>
 <div id="list"></div><div class="links"><button class="link" id="easy" hidden></button><button class="link" id="off" hidden></button></div></section>
 <style>
 #side{border-top:1.5px solid var(--d)}
@@ -84,7 +86,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 #pal [aria-pressed=true]{outline:3px solid var(--b)}
 #pal i{flex:none;width:22px;height:22px;border-radius:7px}
 @media(min-width:640px) and (max-width:799px){#side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding-top:18px;padding-bottom:18px}#side>:nth-child(-n+3){grid-column:1/-1}#pal{grid-template-columns:repeat(4,minmax(0,1fr))}#frys{align-self:end}#grid{grid-template-columns:repeat(25,minmax(0,1fr))}#ses,#days{gap:4px}#ses button{padding:8px 2px}#ses button,#ses b{font-size:13px}}
-@media(min-width:800px){main{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}#side{border-top:0;border-left:1.5px solid var(--d)}#now,#side{padding-top:16px;padding-bottom:16px}#list{margin-top:8px}.row{min-height:51px;padding:3px 0}.tett .row{min-height:44px;padding:1px 0}.tett .box{width:38px;height:38px}.box{width:42px;height:42px}.link{min-height:40px}#ses button{min-height:64px}#days{margin:8px 0 4px}#grid{margin:8px 0 6px}}
+@media(min-width:800px){main{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}#side{border-top:0;border-left:1.5px solid var(--d)}#now,#side{padding-top:16px;padding-bottom:16px}#list{margin-top:8px}.row{min-height:51px;padding:3px 0}.tett .row{min-height:42px;padding:0}.tett .box{width:38px;height:38px}.box{width:42px;height:42px}.link{min-height:40px}#ses button{min-height:64px}#days{margin:8px 0 4px}#grid{margin:8px 0 6px}}
 </style>
 <section id="side">
 <div id="wx" hidden><svg id="wi" viewBox="0 0 64 64" aria-hidden="true"></svg><div><p id="wt"></p><p id="wd"></p><p id="wk" class="q"></p></div></div>
@@ -97,7 +99,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 </main><style>
 #now{position:relative}#safe{position:absolute;right:32px;top:70px;margin:0;font-size:14px;opacity:.75}#safe.bad{opacity:1;font-weight:700;color:var(--on);background:var(--c);border-radius:8px;padding:2px 9px;top:68px}
 #side>*+*{margin-top:12px}.links>*{margin-right:24px}#nav button+button{margin-left:6px}.row>.box,.lm>.box{margin-right:16px}
-.lun>.lm{margin-right:10px}.lc>*+*{margin-top:4px}.gl>*+*{margin-left:2px}#cbtn i{margin-right:8px}#wx svg{margin-right:18px}#wt>*+*{margin-left:28px}
+.lun>.lm{margin-right:10px}.lc>*+*{margin-left:6px}.gl>*+*{margin-left:2px}#cbtn i{margin-right:8px}#wx svg{margin-right:18px}#wt>*+*{margin-left:28px}
 #pal i{margin-right:10px}#now>*+*{margin-top:4px}main{min-height:100vh}
 #del{margin-top:16px}#del input{display:block;width:100%;height:46px;margin-top:8px;padding:0 12px;font:inherit;font-size:16px;border:1.5px solid var(--d);border-radius:12px;background:#fff;color:#222}
 #con{margin-top:8px;min-height:44px;padding:0 20px;border-radius:12px;background:var(--c);color:var(--on)}</style>
@@ -210,17 +212,43 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
   }
   var CODE = { 0: "sunny", 1: "mostly_clear", 2: "partly_cloudy", 3: "cloudy", 45: "fog", 48: "fog", 51: "drizzle", 53: "drizzle", 55: "drizzle", 56: "sleet", 57: "sleet", 61: "rain", 63: "rain", 65: "rain", 66: "sleet", 67: "sleet", 71: "snow", 73: "snow", 75: "snow", 77: "snow", 80: "rain", 81: "rain", 82: "rain", 85: "snow", 86: "snow", 95: "thunderstorm", 96: "thunderstorm", 99: "thunderstorm" };
   function weather() {
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FOslo&forecast_days=14").then(function(r) {
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=14").then(function(r) {
       if (!r.ok) throw 0;
       return r.json();
     }).then(function(j) {
       var d = j.daily;
       put("vaer/oslo", { updated: (/* @__PURE__ */ new Date()).toISOString(), temp: j.current.temperature_2m, days: d.time.map(function(t, i) {
-        return { date: t, high: d.temperature_2m_max[i], low: d.temperature_2m_min[i], cond: CODE[d.weather_code[i]] || "cloudy", mm: d.precipitation_sum[i] || 0 };
+        return { date: t, high: d.temperature_2m_max[i], low: d.temperature_2m_min[i], cond: CODE[d.weather_code[i]] || "cloudy", mm: d.precipitation_sum[i] || 0, vind: d.wind_speed_10m_max ? d.wind_speed_10m_max[i] : 0 };
       }) });
     }).catch(function() {
     });
   }
+  var touched = Date.now();
+  ["touchstart", "click"].forEach(function(x) {
+    document.addEventListener(x, function() {
+      touched = Date.now();
+    }, true);
+  });
+  function ver(t) {
+    var m = /<meta name="versjon" content="(\w+)">/.exec(t);
+    return m ? m[1] : "";
+  }
+  function fresh() {
+    var e = document.querySelector("meta[name=versjon]"), mine2 = e ? e.content : "";
+    fetch("index.html?t=" + Date.now()).then(function(r) {
+      return r.ok ? r.text() : "";
+    }).then(function(t) {
+      var v = ver(t);
+      if (!v || v === mine2 || location.search === "?v=" + v || broke) return;
+      if (Date.now() - touched < 6e4 && touched > boot) return;
+      if (/:/.test((document.getElementById("clk") || {}).textContent || "")) return;
+      location.replace(location.pathname + "?v=" + v);
+    }).catch(function() {
+    });
+  }
+  var boot = Date.now();
+  setTimeout(fresh, 3e3);
+  setInterval(fresh, 6e5);
   var timer = null, running = false, state = "";
   function say(t) {
     state = t;
@@ -359,7 +387,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     document.body.appendChild(w);
     setTimeout(() => w.remove(), 4500);
   }, row2 = function(act, on, name, sub) {
-    return '<button class="row" id="r_' + esc(act) + '" data-act="' + esc(act) + '" aria-pressed="' + !!on + '">' + box + "<span><b>" + esc(name) + "</b><small>" + esc(sub) + "</small></span></button>";
+    return '<button class="row" id="r_' + esc(act) + '" data-act="' + esc(act) + '" aria-pressed="' + !!on + '">' + box + "<span><b>" + esc(name) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span></button>";
   }, cups2 = function(h, v) {
     return '<div class="row cups' + (h.rund ? " fr" : "") + '"><span><b>' + esc(h.name) + "</b><small>" + (v >= h.count ? "Målet er nådd" : h.liter ? String(v * h.liter).replace(".", ",") + " av " + String(h.count * h.liter).replace(".", ",") + " liter" : v + " av " + h.count + " " + (h.enhet || "glass")) + '</small></span><span class="gl">' + Array.from({ length: h.count }, (_, i) => '<button id="c_' + esc(h.id) + i + '" data-act="c_' + esc(h.id) + '" data-n="' + (i + 1) + '" class="' + (i < v ? "f" : "") + '" aria-label="' + esc(h.name) + " " + (i + 1) + '" aria-pressed="' + (i < v) + '"><i></i></button>').join("") + "</span></div>";
   }, lunch2 = function(h, m, n) {
@@ -386,9 +414,10 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     const here = five().find((x) => doneOn(m, x) === n);
     const show = kos ? null : here || (s && !sd ? s : null);
     let h = kos ? "" : show ? row2("ses" + show.day, !!here, show.name, easy && show.easy ? show.easy : show.levels[ph]) : row2("bev", moved(d), plan.move.name, plan.move.detail);
+    h = daily(d).filter((x) => x.first).map((x) => row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.detail)).join("") + h;
     if (show && show.kg) h += kilo2(show, d);
     if (!kos && vp(m, n)) h += row2("v", vg(m, n), "Gruppetime med venninner", "Teller som dagens bevegelse");
-    h += daily(d).filter((x) => !x.count).map((x) => x.work ? lunch2(x, m, n) : x.tasks ? tidy2(x, m, d, n) : x.weekly ? row2("h_" + x.id, m["d" + n + "_" + x.id], "Ukas storjobb: " + big(x, d)[0], big(x, d)[1]) : row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.byDay ? x.byDay[n - 1] : x.detail)).join("");
+    h += daily(d).filter((x) => !x.count && !x.first).map((x) => x.work ? lunch2(x, m, n) : x.tasks ? tidy2(x, m, d, n) : x.weekly ? row2("h_" + x.id, m["d" + n + "_" + x.id], "Ukas storjobb: " + big(x, d)[0], big(x, d)[1]) : row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.byDay ? x.byDay[n - 1] : x.detail)).join("");
     if (!kos) h += plan.habits.filter((x) => x.days && !x.must && x.days.includes(n) && !(x.avtal && (vn(M(add(d, 7))).length || inCare(add(d, 1))))).map((x) => row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.frys ? inCare(add(d, 1)) ? "Fyll helt opp. Nå kommer to rolige uker" : !fr ? "Wraps eller rundstykker" : stock() >= 12 ? stock() + " igjen. Du kan stå over denne uka" : stock() + " igjen. Lag det du har minst av" : x.detail)).join("");
     h += daily(d).filter((x) => x.count).map((x) => cups2(x, +m["d" + n + "_" + x.id] || 0)).join("");
     if (week !== null) h = DAYS.map((_, i) => {
@@ -399,7 +428,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     }).join("");
     $("list").className = ahead && week === null ? "fut" : "";
     $("list").innerHTML = h;
-    document.body.className = $("list").children.length > 7 && week === null ? "tett" : "";
+    document.body.className = $("list").children.length > 8 && week === null ? "tett" : "";
     $("easy").hidden = week !== null || !(show && show.easy && !here);
     $("easy").textContent = easy ? "Vis vanlig økt" : "Lite krefter i dag? Vis rolig økt";
     const ic = inCare(d);
@@ -408,7 +437,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     $("off").textContent = ic ? kos ? "I bedre form? Vis vanlig dag" : "Tilbake til egenpleie" : works(d) ? "Fri i dag? Ta bort lunsj" : "Jobb likevel? Ta med lunsj";
     if (week !== null) $("off").hidden = true;
     const isNow = week === null && iso(d) === iso(today), y = add(today, -1), sc = score(d);
-    $("note").textContent = err || (!ready ? "Henter kryssene …" : week !== null ? "Trykk på en dag for å se hele lista." : isNow && (/* @__PURE__ */ new Date()).getHours() < 4 && !kos && no > 1 && score(y) < max(y) ? "Sent hjemme? Trykk «I går» og kryss av resten." : kos && !ahead ? sc >= max(d) ? "Bra jobba. Å hvile er også å følge planen." : "Egenpleie. Det er hele jobben din i dag." : ahead ? "Slik blir dagen. Kryssene åpner når den er her." : sc >= max(d) ? pick(WIN, d) : isNow && no > 1 && no <= N && score(y) < max(y) && sc === 0 ? "I går glapp det. Ingen så det, bortsett fra veggen. I dag må alle " + max(d) + " sitte." : sc === 0 ? pick(ZERO, d) : sc === max(d) - 1 ? "En igjen. Ikke sett deg i sofaen nå." : sc + " av " + max(d) + " er gjort");
+    $("note").textContent = err || (!ready ? "Henter kryssene …" : week !== null ? "Trykk på en dag for å se hele lista." : isNow && (/* @__PURE__ */ new Date()).getHours() < 4 && !kos && no > 1 && score(y) < max(y) ? "Sent hjemme? Trykk «I går» og kryss av resten." : kos && !ahead ? sc >= max(d) ? "Bra jobba. Å hvile er også å følge planen." : "Egenpleie. Det er hele jobben din i dag." : ahead ? "Slik blir dagen. Kryssene åpner når den er her." : sc >= max(d) ? pick(WIN, d) : isNow && no > 1 && no <= N && score(y) < max(y) && sc === 0 ? "I går glapp det. I dag må alle " + max(d) + " sitte." : sc === 0 ? pick(ZERO, d) : sc === max(d) - 1 ? "En igjen. Ikke sett deg i sofaen nå." : sc + " av " + max(d) + " er gjort");
     $("cnt").textContent = no < 1 ? "Dag 1 er om " + (1 - no) + (no === 0 ? " dag" : " dager") : no > N ? "75 dager er ferdig" : "Dag " + no + " av " + N;
     let full = 0;
     $("grid").innerHTML = Array.from({ length: N }, (_, i) => {
@@ -743,7 +772,8 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
   const wear = (x, c) => {
     const cold = x.low, wet = ["rain", "drizzle", "sleet", "thunderstorm"].includes(c) || (+x.mm || 0) >= 1;
     const a = cold <= -10 ? "Ull innerst, varm jakke, lue og votter" : cold <= 0 ? "Vinterjakke, lue og votter" : cold <= 8 ? "Jakke og en genser" : cold <= 15 ? "Lett jakke" : "Lett tøy";
-    return a + (wet ? x.high <= 3 ? ". Vanntette sko" : ". Ta med regnjakke" : "");
+    const glatt = cold <= 1 && x.high >= -4 && ((+x.mm || 0) >= 0.2 || x.high > 0);
+    return a + (x.high > 3 && wet ? ". Ta regntøy" : "") + (glatt ? ". Kan være glatt" : "") + (+x.vind >= 10 ? ". Mye vind" : "");
   };
   let look = "";
   $("pal").addEventListener("click", (e) => {
@@ -767,6 +797,12 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     $("cbtn").setAttribute("aria-expanded", o);
     if (o) $("pbox").scrollIntoView({ block: "nearest" });
   });
+  const ur = () => {
+    const n = /* @__PURE__ */ new Date();
+    $("ur").textContent = String(n.getHours()).padStart(2, "0") + "." + String(n.getMinutes()).padStart(2, "0");
+  };
+  ur();
+  setInterval(ur, 1e3);
   setInterval(() => {
     const n = /* @__PURE__ */ new Date();
     if (iso(n) !== iso(today)) {

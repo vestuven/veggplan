@@ -1,6 +1,12 @@
 {
  "habits": [
   {
+   "id": "morgen",
+   "name": "Første time uten mobil",
+   "first": true,
+   "from": "2026-12-31"
+  },
+  {
    "detail": "Rett i sekken",
    "id": "lunsj",
    "name": "Ta med lunsj",
@@ -30,7 +36,7 @@
     "Støvsug overalt",
     "Rydd flater, tørk støv, rist pledd",
     "Skift på senga, rydd flatene",
-    "Sko, jakker og post. Treningsboden etter økta"
+    "Sko, jakker, post og treningsboden"
    ]
   },
   {
@@ -138,7 +144,7 @@
    "day": 1,
    "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
    "levels": [
-    "Hele sirkelen. Ikke tatt Smart Start? Bestill den, og ta 30 min frivekter hjemme.",
+    "Hele sirkelen. Uten Smart Start: 30 min vekter hjemme",
     "Hele sirkelen. Rekker du ikke SATS, tar du 40 min frivekter hjemme.",
     "Hele sirkelen, og gi litt ekstra på de siste repetisjonene.",
     "Hele sirkelen, men lett. Stopp hvis noe kjennes feil."
@@ -162,7 +168,7 @@
    "day": 4,
    "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
    "levels": [
-    "Hele sirkelen. Ikke tatt Smart Start? Bestill den, og ta 30 min frivekter hjemme.",
+    "Hele sirkelen. Uten Smart Start: 30 min vekter hjemme",
     "Hele sirkelen. Rekker du ikke SATS, tar du 40 min frivekter hjemme.",
     "Hele sirkelen, og gi litt ekstra på de siste repetisjonene.",
     "Hele sirkelen, men lett. Stopp hvis noe kjennes feil."
