@@ -7,7 +7,7 @@
    "work": true
   },
   {
-   "detail": "Sliten? Fra fryseren teller også",
+   "detail": "Grønt på tallerkenen. Fra fryseren teller",
    "id": "mat",
    "name": "Hjemmelaget middag"
   },
@@ -85,9 +85,9 @@
    ]
   },
   {
-   "detail": "Før du legger deg",
+   "detail": "Benk, oppvask og ti ting på plass",
    "id": "benk",
-   "name": "Tom kjøkkenbenk"
+   "name": "Kveldsrunde, 10 minutter"
   },
   {
    "days": [
@@ -106,7 +106,23 @@
    "name": "Fyll fryseren"
   },
   {
+   "id": "avtal",
+   "name": "Avtal gruppetime",
+   "detail": "Send venninnene en melding om neste uke",
+   "avtal": true,
+   "days": [
+    7
+   ]
+  },
+  {
+   "id": "fem",
+   "name": "Fem om dagen",
    "count": 5,
+   "rund": true,
+   "enhet": "frukt og grønt"
+  },
+  {
+   "count": 4,
    "id": "vann",
    "liter": 0.5,
    "name": "Vann"
@@ -122,9 +138,10 @@
    "day": 1,
    "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
    "levels": [
-    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
-    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
-    "Hele sirkelen, og gi litt ekstra på de siste repetisjonene."
+    "Hele sirkelen. Ikke tatt Smart Start? Bestill den, og ta 30 min frivekter hjemme.",
+    "Hele sirkelen. Rekker du ikke SATS, tar du 40 min frivekter hjemme.",
+    "Hele sirkelen, og gi litt ekstra på de siste repetisjonene.",
+    "Hele sirkelen, men lett. Stopp hvis noe kjennes feil."
    ],
    "name": "AI-styrke på SATS",
    "short": "AI-styrke"
@@ -133,9 +150,10 @@
    "day": 2,
    "easy": "15 min i rolig tempo. Du får krysset likevel.",
    "levels": [
-    "15 til 20 min. Bytt mellom 1 min raskt og 1 min rolig.",
+    "20 min. Bytt mellom 1 min raskt og 1 min rolig.",
     "25 min. Bytt mellom 1 min raskt og 1 min rolig.",
-    "30 min. Bytt mellom 2 min raskt og 1 min rolig."
+    "30 min. Bytt mellom 2 min raskt og 1 min rolig.",
+    "15 min rolig, uten intervaller."
    ],
    "name": "Trappemaskin, intervaller",
    "short": "Trapp"
@@ -144,9 +162,10 @@
    "day": 4,
    "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
    "levels": [
-    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
-    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
-    "Hele sirkelen, og gi litt ekstra på de siste repetisjonene."
+    "Hele sirkelen. Ikke tatt Smart Start? Bestill den, og ta 30 min frivekter hjemme.",
+    "Hele sirkelen. Rekker du ikke SATS, tar du 40 min frivekter hjemme.",
+    "Hele sirkelen, og gi litt ekstra på de siste repetisjonene.",
+    "Hele sirkelen, men lett. Stopp hvis noe kjennes feil."
    ],
    "name": "AI-styrke på SATS",
    "short": "AI-styrke"
@@ -155,24 +174,54 @@
    "day": 6,
    "easy": "15 min med lette vekter. Du får krysset likevel.",
    "levels": [
-    "15 til 30 min. Knebøy, roing, press og markløft.",
     "30 min. Knebøy, roing, press og markløft, 3 runder.",
-    "40 min. Samme øvelser, tyngre vekter, 4 runder."
+    "40 min. Samme øvelser, 4 runder.",
+    "45 min. Samme øvelser, tyngre vekter, 4 runder.",
+    "15 til 20 min med lette vekter."
    ],
    "name": "Frivekter i treningsboden",
-   "short": "Vekter"
+   "short": "Vekter",
+   "kg": [
+    "Knebøy",
+    "Roing",
+    "Press",
+    "Markløft"
+   ]
   },
   {
    "day": 7,
    "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
    "levels": [
-    "15 til 30 min i jevnt tempo. Du skal kunne snakke.",
     "30 min i jevnt tempo. Du skal kunne snakke.",
-    "40 min i jevnt tempo. Du skal kunne snakke."
+    "35 min i jevnt tempo. Du skal kunne snakke.",
+    "45 min i jevnt tempo. Du skal kunne snakke.",
+    "15 til 20 min rolig."
    ],
    "name": "Trappemaskin, rolig",
    "short": "Trapp"
   }
  ],
- "start": "2026-12-31"
+ "start": "2026-12-30",
+ "goal": 70,
+ "care": {
+  "from": "2027-01-18",
+  "to": "2027-01-31",
+  "habits": [
+   {
+    "id": "hvil",
+    "name": "Hvil med god samvittighet",
+    "detail": "Sofa, bok, serie. Alt teller"
+   },
+   {
+    "id": "rad",
+    "name": "Følg rådene du har fått",
+    "detail": "De går foran alt på denne veggen"
+   },
+   {
+    "id": "kosmat",
+    "name": "Spis noe godt",
+    "detail": "Fryseren er full av en grunn"
+   }
+  ]
+ }
 }

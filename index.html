@@ -22,7 +22,7 @@ main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr)}
 main>section{padding:24px 32px;display:flex;flex-direction:column}
 #now{gap:4px}
 h1{font-size:56px;line-height:1;letter-spacing:-.03em}
-#nav{display:flex;margin-bottom:8px}#nav button{flex:1;min-height:44px;border-radius:12px;background:var(--d);text-align:center;font-size:15px}
+#nav{display:flex;margin-bottom:8px}#nav button{flex:1;min-height:44px;border-radius:12px;background:var(--d);text-align:center;font-size:15px;white-space:nowrap}
 #nav [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}
 .day .t{margin-left:auto;flex:none;font-size:15px;text-align:right}.day.now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .fut .box{border-style:dashed;opacity:.55}.fut .gl{opacity:.55}
@@ -37,15 +37,18 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 [aria-pressed=true]>.box svg{opacity:1}
 .lm{flex:1;display:flex;align-items:center;min-height:46px}.lc{flex:none;display:flex;flex-direction:column}
 .lc #clk{min-height:46px;min-width:96px;font-size:15px;font-variant-numeric:tabular-nums}.lc button{background:var(--d);border-radius:9px;min-height:32px;padding:0 12px;font-size:14px;text-align:center}.lc [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}.fut .lc{opacity:.55}
+.kg>div{flex:1;text-align:center}.kg p{display:flex;align-items:center;justify-content:center;margin:0}.kg b{min-width:30px}.kg button{width:38px;height:38px;text-align:center;font-size:24px;font-weight:700}.kg small{line-height:1.05;font-size:13px}
+.tett h1{font-size:42px}.tett .row{min-height:44px;padding:1px 0}.tett .row b{font-size:19px;line-height:1.15}.tett .row small{font-size:14px;line-height:1.15}.tett .box{width:38px;height:38px}.tett .lc #clk{min-height:40px}
 .cups{justify-content:space-between;gap:10px}.gl{display:flex;flex:none}
 .gl button{width:36px;height:46px;display:grid;place-items:center}.gl i{width:26px;height:36px;border:3px solid var(--b);border-top-width:0;border-radius:3px 3px 9px 9px}
+.fr .gl i{width:32px;height:32px;border-top-width:3px;border-radius:50%}
 .gl .f i{background:var(--c);border-color:var(--c)}
 #party{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:9}#party i{position:absolute;top:-24px;width:12px;height:20px;border-radius:3px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
 .links{display:flex;flex-wrap:wrap}
 .link{min-height:44px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
 </style>
 <main>
-<section id="now"><div id="nav"><button data-nav="0">I dag</button><button data-nav="1">I morgen</button><button data-nav="w0">Denne uka</button><button data-nav="w1">Neste uke</button></div><p id="date"></p><h1 id="day"></h1><p id="note" role="status">Henter planen …</p>
+<section id="now"><div id="nav"><button data-nav="-1">I går</button><button data-nav="0">I dag</button><button data-nav="1">I morgen</button><button data-nav="w0">Denne uka</button><button data-nav="w1">Neste uke</button></div><p id="date"></p><h1 id="day"></h1><p id="note" role="status">Henter planen …</p>
 <div id="list"></div><div class="links"><button class="link" id="easy" hidden></button><button class="link" id="off" hidden></button></div></section>
 <style>
 #side{border-top:1.5px solid var(--d)}
@@ -81,7 +84,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 #pal [aria-pressed=true]{outline:3px solid var(--b)}
 #pal i{flex:none;width:22px;height:22px;border-radius:7px}
 @media(min-width:640px) and (max-width:799px){#side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding-top:18px;padding-bottom:18px}#side>:nth-child(-n+3){grid-column:1/-1}#pal{grid-template-columns:repeat(4,minmax(0,1fr))}#frys{align-self:end}#grid{grid-template-columns:repeat(25,minmax(0,1fr))}#ses,#days{gap:4px}#ses button{padding:8px 2px}#ses button,#ses b{font-size:13px}}
-@media(min-width:800px){main{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}#side{border-top:0;border-left:1.5px solid var(--d)}#now,#side{padding-top:16px;padding-bottom:16px}#list{margin-top:8px}.row{min-height:51px;padding:3px 0}.box{width:42px;height:42px}.link{min-height:40px}#ses button{min-height:64px}#days{margin:8px 0 4px}#grid{margin:8px 0 6px}}
+@media(min-width:800px){main{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}#side{border-top:0;border-left:1.5px solid var(--d)}#now,#side{padding-top:16px;padding-bottom:16px}#list{margin-top:8px}.row{min-height:51px;padding:3px 0}.tett .row{min-height:44px;padding:1px 0}.tett .box{width:38px;height:38px}.box{width:42px;height:42px}.link{min-height:40px}#ses button{min-height:64px}#days{margin:8px 0 4px}#grid{margin:8px 0 6px}}
 </style>
 <section id="side">
 <div id="wx" hidden><svg id="wi" viewBox="0 0 64 64" aria-hidden="true"></svg><div><p id="wt"></p><p id="wd"></p><p id="wk" class="q"></p></div></div>
@@ -92,6 +95,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 <div id="frys" role="group" aria-label="I fryseren"></div>
 </section>
 </main><style>
+#now{position:relative}#safe{position:absolute;right:32px;top:70px;margin:0;font-size:14px;opacity:.75}#safe.bad{opacity:1;font-weight:700;color:var(--on);background:var(--c);border-radius:8px;padding:2px 9px;top:68px}
 #side>*+*{margin-top:12px}.links>*{margin-right:24px}#nav button+button{margin-left:6px}.row>.box,.lm>.box{margin-right:16px}
 .lun>.lm{margin-right:10px}.lc>*+*{margin-top:4px}.gl>*+*{margin-left:2px}#cbtn i{margin-right:8px}#wx svg{margin-right:18px}#wt>*+*{margin-left:28px}
 #pal i{margin-right:10px}#now>*+*{margin-top:4px}main{min-height:100vh}
@@ -99,19 +103,43 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
 #con{margin-top:8px;min-height:44px;padding:0 20px;border-radius:12px;background:var(--c);color:var(--on)}</style>
 <script>(function() {
   var KEY = "veggplan1", subs = [], S;
-  try {
-    S = JSON.parse(localStorage.getItem(KEY)) || {};
-  } catch (e) {
-    S = {};
+  function read(k) {
+    try {
+      var x = JSON.parse(localStorage.getItem(k));
+      return x && x.docs ? x : null;
+    } catch (e) {
+      return null;
+    }
   }
+  var broke = false, why = "";
+  S = read(KEY) || read(KEY + "b") || {};
   S.docs = S.docs || {};
   if (!S.docs["plan/look"]) S.docs["plan/look"] = { name: "Lin og støvrosa" };
   S.gh = S.gh || null;
   function keep() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(S));
+      var t = JSON.stringify(S);
+      localStorage.setItem(KEY, t);
+      localStorage.setItem(KEY + "b", t);
+      broke = localStorage.getItem(KEY) !== t;
     } catch (e) {
+      broke = true;
     }
+    safe();
+  }
+  function two(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function when(t) {
+    var d = new Date(t), n = /* @__PURE__ */ new Date(), h = two(d.getHours()) + "." + two(d.getMinutes());
+    return d.toDateString() === n.toDateString() ? "kl. " + h : d.getDate() + "." + (d.getMonth() + 1) + ". kl. " + h;
+  }
+  function safe() {
+    var e = document.getElementById("safe");
+    if (!e) return;
+    var bad = broke || !S.gh || why === "key" || S.dirty && S.last && Date.now() - S.last > 36e5;
+    e.className = bad ? "bad" : "";
+    e.textContent = broke ? "Kryssene lagres ikke!" : !S.gh ? "Ingen sikkerhetskopi" : why === "key" ? "Kopien har stoppet. Sjekk nøkkelen" : S.dirty ? why ? "Lagret her, venter på nett" : "Lagrer …" : "Trygt lagret " + when(S.last);
   }
   function snap(p) {
     return { id: p.split("/")[1], exists: p in S.docs, data: function() {
@@ -206,6 +234,23 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
   function api(m, b) {
     return fetch("https://api.github.com/repos/" + S.gh.repo + "/contents/kryss.json" + (m === "GET" ? "?t=" + Date.now() : ""), { method: m, headers: { Authorization: "token " + S.gh.token, Accept: "application/vnd.github+json" }, body: b });
   }
+  function auth() {
+    return { Authorization: "token " + S.gh.token, Accept: "application/vnd.github+json" };
+  }
+  function repo() {
+    return fetch("https://api.github.com/repos/" + S.gh.repo + "?t=" + Date.now(), { headers: auth() }).then(function(r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function(j) {
+      if (!j.private) throw "public";
+    });
+  }
+  function b64(t) {
+    return btoa(unescape(encodeURIComponent(t)));
+  }
+  function un(t) {
+    return decodeURIComponent(escape(atob(t.replace(/\s/g, ""))));
+  }
   function sha() {
     return api("GET").then(function(r) {
       if (r.status === 404) return null;
@@ -221,48 +266,63 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     return o;
   }
   function push() {
-    if (!S.gh || !S.dirty || running) return;
+    if (!S.gh || !S.dirty || running) return Promise.resolve();
     running = true;
     S.dirty = false;
-    keep();
-    sha().then(function(f) {
-      var b = { message: "Kryss fra veggen", content: btoa(unescape(encodeURIComponent(JSON.stringify(mine(), null, 1)))) };
+    var text = JSON.stringify(mine(), null, 1);
+    return repo().then(sha).then(function(f) {
+      var b = { message: "Kryss fra veggen", content: b64(text) };
       if (f) b.sha = f.sha;
       return api("PUT", JSON.stringify(b));
     }).then(function(r) {
       if (!r.ok) throw r.status;
-      say("Kryssene er delt " + (/* @__PURE__ */ new Date()).toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" }));
+      return sha();
+    }).then(function(f) {
+      if (!f || un(f.content) !== text) throw "ulik";
+      S.last = Date.now();
+      why = "";
+      say("Sikkerhetskopiert " + when(S.last));
     }).catch(function(e) {
       S.dirty = true;
-      keep();
-      say(e === 401 || e === 403 || e === 404 ? "Får ikke delt kryssene. Sjekk nøkkelen." : "Ikke delt ennå. Prøver igjen.");
+      why = e === 401 || e === 403 || e === 404 || e === "public" ? "key" : "net";
+      say(why === "key" ? "Kopien virker ikke. Sjekk lageret og nøkkelen." : "Ikke kopiert ennå. Prøver igjen av seg selv.");
     }).then(function() {
       running = false;
+      keep();
     });
   }
-  function connect(repo, token) {
-    S.gh = { repo, token };
-    return sha().then(function(f) {
+  function connect(name, token) {
+    var old = S.gh;
+    S.gh = { repo: name, token };
+    return repo().then(sha).then(function(f) {
       if (f) {
-        var old = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\s/g, "")))));
-        Object.keys(old).forEach(function(k) {
-          if (!(k in S.docs)) S.docs[k] = old[k];
-          else if (k.indexOf("weeks/") === 0) S.docs[k] = Object.assign({}, old[k], S.docs[k]);
+        var o = JSON.parse(un(f.content));
+        Object.keys(o).forEach(function(k) {
+          if (!(k in S.docs)) S.docs[k] = o[k];
+          else if (k.indexOf("weeks/") === 0) S.docs[k] = Object.assign({}, o[k], S.docs[k]);
         });
       }
       S.dirty = true;
       keep();
       Object.keys(S.docs).forEach(fire);
-      push();
-    }, function(e) {
-      S.gh = null;
+      return push().then(function() {
+        if (why) throw why;
+      });
+    }).catch(function(e) {
+      if (!S.last || why) S.gh = old;
+      keep();
       throw e;
     });
   }
   document.addEventListener("DOMContentLoaded", function() {
+    var sf = document.createElement("p");
+    sf.id = "safe";
+    document.getElementById("now").appendChild(sf);
+    safe();
+    setInterval(safe, 3e4);
     var box = document.getElementById("pbox"), d = document.createElement("div");
     d.id = "del";
-    d.innerHTML = '<h2>Del kryssene med Claude</h2><p id="sync" class="q"></p><input id="repo" placeholder="brukernavn/veggplan-data" autocapitalize="off" autocorrect="off" aria-label="Lager på GitHub"><input id="tok" type="password" placeholder="Nøkkel" autocapitalize="off" aria-label="Nøkkel"><button id="con">Koble til</button><p class="q">Vær: Open-Meteo.com</p>';
+    d.innerHTML = '<h2>Sikkerhetskopi av kryssene</h2><p id="sync" class="q"></p><input id="repo" placeholder="brukernavn/veggplan-data" autocapitalize="off" autocorrect="off" aria-label="Lager på GitHub"><input id="tok" type="password" placeholder="Nøkkel" autocapitalize="off" aria-label="Nøkkel"><button id="con">Koble til</button><p class="q">Vær: Open-Meteo.com</p>';
     box.appendChild(d);
     if (S.gh) document.getElementById("repo").value = S.gh.repo;
     say(S.gh ? "Koblet til " + S.gh.repo : "Ikke koblet til. Kryssene ligger bare på denne iPaden.");
@@ -275,14 +335,15 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
       say("Kobler til …");
       connect(r, t.value.trim()).then(function() {
         t.value = "";
-        say("Koblet til " + r);
-      }, function() {
-        say("Det virket ikke. Sjekk navnet og nøkkelen.");
+        say("Koblet til. Sikkerhetskopiert " + when(S.last));
+      }, function(e) {
+        say(e === "public" ? "Lageret er offentlig. Det må være Private." : e === "net" || e instanceof TypeError ? "Får ikke kontakt med GitHub. Sjekk nettet." : "Det virket ikke. Sjekk navnet og nøkkelen.");
       });
     });
   });
   plan();
   weather();
+  window.addEventListener("online", push);
   setInterval(plan, 3e5);
   setInterval(weather, 36e5);
   setInterval(push, 6e4);
@@ -300,13 +361,16 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
   }, row2 = function(act, on, name, sub) {
     return '<button class="row" id="r_' + esc(act) + '" data-act="' + esc(act) + '" aria-pressed="' + !!on + '">' + box + "<span><b>" + esc(name) + "</b><small>" + esc(sub) + "</small></span></button>";
   }, cups2 = function(h, v) {
-    return '<div class="row cups"><span><b>' + esc(h.name) + "</b><small>" + (v >= h.count ? "Målet er nådd" : h.liter ? String(v * h.liter).replace(".", ",") + " av " + String(h.count * h.liter).replace(".", ",") + " liter" : v + " av " + h.count + " glass") + '</small></span><span class="gl">' + Array.from({ length: h.count }, (_, i) => '<button id="c' + i + '" data-act="c_' + esc(h.id) + '" data-n="' + (i + 1) + '" class="' + (i < v ? "f" : "") + '" aria-label="Glass ' + (i + 1) + '" aria-pressed="' + (i < v) + '"><i></i></button>').join("") + "</span></div>";
+    return '<div class="row cups' + (h.rund ? " fr" : "") + '"><span><b>' + esc(h.name) + "</b><small>" + (v >= h.count ? "Målet er nådd" : h.liter ? String(v * h.liter).replace(".", ",") + " av " + String(h.count * h.liter).replace(".", ",") + " liter" : v + " av " + h.count + " " + (h.enhet || "glass")) + '</small></span><span class="gl">' + Array.from({ length: h.count }, (_, i) => '<button id="c_' + esc(h.id) + i + '" data-act="c_' + esc(h.id) + '" data-n="' + (i + 1) + '" class="' + (i < v ? "f" : "") + '" aria-label="' + esc(h.name) + " " + (i + 1) + '" aria-pressed="' + (i < v) + '"><i></i></button>').join("") + "</span></div>";
   }, lunch2 = function(h, m, n) {
     const on = m["d" + n + "_" + h.id], k = on && m["d" + n + "_lk"];
     return '<div class="row lun">' + row2("h_" + h.id, on, h.name, h.detail).replace('class="row"', 'class="lm"') + '<span class="lc">' + [["wraps", "Wrap"], ["rund", "Rundstykke"]].map((x) => '<button id="lk_' + x[0] + '" data-act="lk_' + x[0] + '" aria-pressed="' + (k === x[0]) + '">' + x[1] + "</button>").join("") + "</span></div>";
   }, tidy2 = function(h, m, d, n) {
     const on = m["d" + n + "_" + h.id], now = iso(d) === iso(today);
     return '<div class="row lun">' + row2("h_" + h.id, on, h.byDay[n - 1] + ", 15 minutter", h.tasks[n - 1]).replace('class="row"', 'class="lm"') + (on || !now ? "" : '<span class="lc"><button id="clk" data-clk="' + esc(h.id) + '" aria-pressed="' + !!clock + '">' + (clock ? left() : "Start klokka") + "</button></span>") + "</div>";
+  }, kilo2 = function(x, d) {
+    const now = kgOf(x, d), l = lastKg(d) || {};
+    return '<div class="row kg">' + x.kg.map((q, i) => "<div><small>" + esc(q) + '</small><p><button id="km' + i + '" data-act="kg_' + i + '" data-by="-1" aria-label="Mindre ' + esc(q) + '">−</button><b>' + (now[i] === void 0 ? "?" : now[i]) + '</b><button id="kp' + i + '" data-act="kg_' + i + '" data-by="1" aria-label="Mer ' + esc(q) + '">+</button></p><small>' + (l[i] === void 0 ? "kg" : "sist " + l[i] + " kg") + "</small></div>").join("") + "</div>";
   }, draw2 = function() {
     const d = cur(), n = wd(d);
     $("day").textContent = week === null ? DAYS[n - 1] : week ? "Neste uke" : "Denne uka";
@@ -317,31 +381,34 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     const dm = (x) => x.toLocaleDateString("nb-NO", { day: "numeric", month: "long" }), mo = add(d, 1 - n);
     $("date").textContent = week === null ? dm(d) : dm(mo) + " til " + dm(add(mo, 6));
     if (!plan) return;
-    const m = M(d), st = parse(plan.start), no = diff(today, st) + 1, nd = diff(d, st) + 1, ph = nd < 15 ? 0 : nd < 29 ? 1 : 2, ahead = diff(d, today) > 0;
+    const m = M(d), st = parse(plan.start), no = diff(today, st) + 1, nd = diff(d, st) + 1, ph = level(d), kos = care(d), ahead = diff(d, today) > 0;
     const s = five().find((x) => x.day === n), sd = s ? doneOn(m, s) : 0;
     const here = five().find((x) => doneOn(m, x) === n);
-    const show = here || (s && !sd ? s : null);
-    let h = show ? row2("ses" + show.day, !!here, show.name, easy && show.easy ? show.easy : show.levels[ph]) : row2("bev", moved(d), plan.move.name, plan.move.detail);
-    if (m.vday === n) h += row2("v", m.v, "Gruppetime med venninner", "Teller som dagens bevegelse");
+    const show = kos ? null : here || (s && !sd ? s : null);
+    let h = kos ? "" : show ? row2("ses" + show.day, !!here, show.name, easy && show.easy ? show.easy : show.levels[ph]) : row2("bev", moved(d), plan.move.name, plan.move.detail);
+    if (show && show.kg) h += kilo2(show, d);
+    if (!kos && vp(m, n)) h += row2("v", vg(m, n), "Gruppetime med venninner", "Teller som dagens bevegelse");
     h += daily(d).filter((x) => !x.count).map((x) => x.work ? lunch2(x, m, n) : x.tasks ? tidy2(x, m, d, n) : x.weekly ? row2("h_" + x.id, m["d" + n + "_" + x.id], "Ukas storjobb: " + big(x, d)[0], big(x, d)[1]) : row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.byDay ? x.byDay[n - 1] : x.detail)).join("");
-    h += plan.habits.filter((x) => x.days && !x.must && x.days.includes(n)).map((x) => row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.frys ? !fr ? "Wraps eller rundstykker" : stock() >= 12 ? stock() + " igjen. Du kan stå over denne uka" : stock() + " igjen. Lag det du har minst av" : x.detail)).join("");
+    if (!kos) h += plan.habits.filter((x) => x.days && !x.must && x.days.includes(n) && !(x.avtal && (vn(M(add(d, 7))).length || inCare(add(d, 1))))).map((x) => row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.frys ? inCare(add(d, 1)) ? "Fyll helt opp. Nå kommer to rolige uker" : !fr ? "Wraps eller rundstykker" : stock() >= 12 ? stock() + " igjen. Du kan stå over denne uka" : stock() + " igjen. Lag det du har minst av" : x.detail)).join("");
     h += daily(d).filter((x) => x.count).map((x) => cups2(x, +m["d" + n + "_" + x.id] || 0)).join("");
     if (week !== null) h = DAYS.map((_, i) => {
-      const c = add(mo, i), mm = M(c), x = five().find((z2) => z2.day === i + 1), w = wx && wx.days && wx.days.find((z2) => z2.date === iso(c)), z = plan.habits.find((q) => q.byDay);
-      const extra = plan.habits.filter((q) => q.days && q.days.includes(i + 1) && (!q.from || iso(c) >= q.from)).map((q) => q.frys ? "fyll fryseren" : q.weekly ? "storjobb: " + big(q, c)[0].toLowerCase() : q.id === "handle" ? "handle" : q.name.toLowerCase());
-      const sub = [z ? "Rydd: " + z.byDay[i].toLowerCase() : "", plan.habits.some((q) => q.work) && works(c) ? "lunsj" : "", mm.vday === i + 1 ? "gruppetime med venninner" : ""].concat(extra).filter(Boolean).join(", ");
-      return '<button class="row day' + (iso(c) === iso(today) ? " now" : "") + '" data-go="' + iso(c) + '"><span><b>' + DAYS[i] + ": " + esc(x ? x.name : "gåtur") + "</b><small>" + esc(sub) + "</small></span>" + (w ? '<span class="t">' + deg(w.high) + " / " + deg(w.low) + "</span>" : "") + "</button>";
+      const c = add(mo, i), mm = M(c), kc = care(c), x = five().find((z2) => z2.day === i + 1), w = wx && wx.days && wx.days.find((z2) => z2.date === iso(c)), z = plan.habits.find((q) => q.byDay);
+      const extra = plan.habits.filter((q) => q.days && q.days.includes(i + 1) && (!q.from || iso(c) >= q.from)).map((q) => q.frys ? "fyll fryseren" : q.avtal ? "" : q.weekly ? "storjobb: " + big(q, c)[0].toLowerCase() : q.id === "handle" ? "handle" : q.name.toLowerCase());
+      const sub = [z ? "Rydd: " + z.byDay[i].toLowerCase() : "", plan.habits.some((q) => q.work) && works(c) ? "lunsj" : "", vp(mm, i + 1) ? "gruppetime med venninner" : ""].concat(extra).filter(Boolean).join(", ");
+      return '<button class="row day' + (iso(c) === iso(today) ? " now" : "") + '" data-go="' + iso(c) + '"><span><b>' + DAYS[i] + ": " + esc(kc ? "egenpleie" : x ? x.name : "gåtur") + "</b><small>" + esc(kc ? "Hvile, god mat og ingen krav" : sub) + "</small></span>" + (w ? '<span class="t">' + deg(w.high) + " / " + deg(w.low) + "</span>" : "") + "</button>";
     }).join("");
     $("list").className = ahead && week === null ? "fut" : "";
     $("list").innerHTML = h;
+    document.body.className = $("list").children.length > 7 && week === null ? "tett" : "";
     $("easy").hidden = week !== null || !(show && show.easy && !here);
     $("easy").textContent = easy ? "Vis vanlig økt" : "Lite krefter i dag? Vis rolig økt";
-    $("off").hidden = !canWork(d) || !plan.habits.some((x) => x.work);
-    $("off").dataset.act = "fri";
-    $("off").textContent = works(d) ? "Fri i dag? Ta bort lunsj" : "Jobb likevel? Ta med lunsj";
+    const ic = inCare(d);
+    $("off").hidden = !ic && (!canWork(d) || !plan.habits.some((x) => x.work));
+    $("off").dataset.act = ic ? "form" : "fri";
+    $("off").textContent = ic ? kos ? "I bedre form? Vis vanlig dag" : "Tilbake til egenpleie" : works(d) ? "Fri i dag? Ta bort lunsj" : "Jobb likevel? Ta med lunsj";
     if (week !== null) $("off").hidden = true;
     const isNow = week === null && iso(d) === iso(today), y = add(today, -1), sc = score(d);
-    $("note").textContent = err || (!ready ? "Henter kryssene …" : week !== null ? "Trykk på en dag for å se hele lista." : ahead ? "Slik blir dagen. Kryssene åpner når den er her." : sc >= max(d) ? pick(WIN, d) : isNow && no > 1 && no <= N && score(y) < max(y) && sc === 0 ? "I går glapp det. Ingen så det, bortsett fra veggen. I dag må alle " + max(d) + " sitte." : sc === 0 ? pick(ZERO, d) : sc === max(d) - 1 ? "En igjen. Ikke sett deg i sofaen nå." : sc + " av " + max(d) + " er gjort");
+    $("note").textContent = err || (!ready ? "Henter kryssene …" : week !== null ? "Trykk på en dag for å se hele lista." : isNow && (/* @__PURE__ */ new Date()).getHours() < 4 && !kos && no > 1 && score(y) < max(y) ? "Sent hjemme? Trykk «I går» og kryss av resten." : kos && !ahead ? sc >= max(d) ? "Bra jobba. Å hvile er også å følge planen." : "Egenpleie. Det er hele jobben din i dag." : ahead ? "Slik blir dagen. Kryssene åpner når den er her." : sc >= max(d) ? pick(WIN, d) : isNow && no > 1 && no <= N && score(y) < max(y) && sc === 0 ? "I går glapp det. Ingen så det, bortsett fra veggen. I dag må alle " + max(d) + " sitte." : sc === 0 ? pick(ZERO, d) : sc === max(d) - 1 ? "En igjen. Ikke sett deg i sofaen nå." : sc + " av " + max(d) + " er gjort");
     $("cnt").textContent = no < 1 ? "Dag 1 er om " + (1 - no) + (no === 0 ? " dag" : " dager") : no > N ? "75 dager er ferdig" : "Dag " + no + " av " + N;
     let full = 0;
     $("grid").innerHTML = Array.from({ length: N }, (_, i) => {
@@ -349,16 +416,23 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
       if (f) full++;
       return '<button data-day="' + i + '" id="g' + i + '" class="' + (f ? "f" : q >= max(c) / 2 ? "h" : "") + (i === no - 1 ? " t" : "") + (week === null && !isNow && iso(c) === iso(d) ? " s" : "") + '" aria-label="Dag ' + (i + 1) + (f ? ", hel" : q >= max(c) / 2 ? ", halv" : "") + '"></button>';
     }).join("");
-    const left2 = GOAL - full, rest = N - Math.max(0, no - 1);
-    $("goal").textContent = full >= GOAL ? full + " hele dager. Målet er nådd!" : full + (full === 1 ? " hel dag" : " hele dager") + ". Målet er " + GOAL + (no > 1 && left2 > rest ? ", og det går ikke lenger. Se hvor nær du kommer." : ".");
+    const left2 = (plan.goal || 60) - full, rest = N - Math.max(0, no - 1);
+    $("goal").textContent = full >= (plan.goal || 60) ? full + " hele dager. Målet er nådd!" : full + (full === 1 ? " hel dag" : " hele dager") + ". Målet er " + (plan.goal || 60) + (no > 1 && left2 > rest ? ", og det går ikke lenger. Se hvor nær du kommer." : ".");
     const mon = add(d, 1 - n), t = five().filter((x) => doneOn(m, x) || diff(add(mon, x.day - 1), st) >= 0 || diff(mon, st) < -6), got = t.filter((x) => doneOn(m, x)).length;
     $("sum").textContent = got >= t.length ? "Alle " + t.length + " øktene er gjort" : got + " av " + t.length + " økter " + (wk(d) === wk(today) ? "denne uka" : ahead ? diff(mo, today) < 8 ? "neste uke" : "den uka" : "den uka");
     $("ses").innerHTML = t.map((x) => {
       const v = doneOn(m, x);
       return '<button id="s' + x.day + '" data-act="ses' + x.day + '" aria-pressed="' + !!v + '"><b>' + esc(x.short) + "</b>" + DAYS[(v || x.day) - 1].slice(0, 3) + (v ? ", gjort" : "") + "</button>";
     }).join("");
-    $("days").innerHTML = DAYS.map((x, i) => '<button id="v' + (i + 1) + '" data-act="vd' + (i + 1) + '" aria-label="' + x + '" aria-pressed="' + (m.vday === i + 1) + '">' + x.slice(0, 2) + "</button>").join("");
-    $("vtxt").textContent = m.vday ? m.v ? "Gjort på " + DAYS[m.vday - 1].toLowerCase() + "." : DAYS[m.vday - 1] + ". Trykk på dagen igjen for å fjerne den." : "Velg dag når dere har avtalt. Kommer i tillegg.";
+    const ro = care(d);
+    if (ro) {
+      $("sum").textContent = "Egenpleie. Ingen økter";
+      $("ses").innerHTML = "";
+    }
+    $("days").hidden = ro;
+    $("days").innerHTML = DAYS.map((x, i) => '<button id="v' + (i + 1) + '" data-act="vd' + (i + 1) + '" aria-label="' + x + '" aria-pressed="' + vp(m, i + 1) + '">' + x.slice(0, 2) + "</button>").join("");
+    const vl = vn(m);
+    $("vtxt").textContent = ro ? "Pause fra timene. Besøk er lov." : vl.length ? vl.map((x) => DAYS[x - 1] + (vg(m, x) ? ", gjort" : "")).join(" og ") + (vl.length < 2 ? ". Plass til en til." : ".") : "Velg en eller to dager når dere har avtalt.";
     weather2();
   }, save2 = function(patch) {
     if (!db || !ready) {
@@ -371,7 +445,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     const fresh = !weeks[k], D = cur(), b4 = score(D), bm = max(D), wd5 = () => five().every((x) => doneOn(M(D), x)), w4 = wd5();
     weeks[k] = Object.assign({}, was, patch);
     err = "";
-    if (b4 < bm && score(D) >= max(D) && !Object.keys(patch).some((x) => x.endsWith("_fri")) || !w4 && wd5()) party2();
+    if (b4 < bm && score(D) >= max(D) && !Object.keys(patch).some((x) => /_(fri|form)$/.test(x)) || !w4 && wd5()) party2();
     const f = document.activeElement && document.activeElement.id;
     draw2();
     if (f && $(f)) $(f).focus({ preventScroll: true });
@@ -420,7 +494,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     ["--a", "--b", "--c", "--d", "--on"].forEach((k, i) => r.setProperty(k, p[i + 1]));
     $("pal").innerHTML = PAL.map((x, i) => '<button id="p' + i + '" aria-pressed="' + (x === p) + '" style="background:' + x[1] + ";color:" + x[2] + '"><i style="background:' + x[3] + '"></i>' + x[0] + "</button>").join("");
   };
-  var party = party2, row = row2, cups = cups2, lunch = lunch2, tidy = tidy2, draw = draw2, save = save2, freezer = freezer2, putFr = putFr2, weather = weather2, paint = paint2;
+  var party = party2, row = row2, cups = cups2, lunch = lunch2, tidy = tidy2, kilo = kilo2, draw = draw2, save = save2, freezer = freezer2, putFr = putFr2, weather = weather2, paint = paint2;
   const $ = (i) => document.getElementById(i);
   const PAL = [
     ["Lin og lavendel", "#f2ebe3", "#2b2338", "#8a74c9", "#ddd3cf", "#1d1530"],
@@ -441,7 +515,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
   ];
   const NONE = ["", "#fafafa", "#1a1a1a", "#1a1a1a", "#e2e2e2", "#fff"];
   const DAYS = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
-  const N = 75, GOAL = 60;
+  const N = 75;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   const parse = (s) => {
@@ -464,26 +538,34 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     return wd(d) < 6 && !HOL.includes(k) && !(plan.off || []).some((o) => k >= o.from && k <= o.to);
   };
   const works = (d) => canWork(d) && !M(d)["d" + wd(d) + "_fri"];
-  const daily = (d) => plan.habits.filter((h) => (!h.days || h.must && h.days.includes(wd(d))) && (!h.work || works(d)) && (!h.from || iso(d) >= h.from));
+  const daily = (d) => care(d) ? plan.care.habits : plan.habits.filter((h) => (!h.days || h.must && h.days.includes(wd(d))) && (!h.work || works(d)) && (!h.from || iso(d) >= h.from));
+  const inCare = (d) => !!plan.care && iso(d) >= plan.care.from && iso(d) <= plan.care.to;
+  const care = (d) => inCare(d) && !M(d)["d" + wd(d) + "_form"];
+  const vp = (m, n) => !!m["vp" + n], vg = (m, n) => vp(m, n) && !!m["vg" + n], vn = (m) => [1, 2, 3, 4, 5, 6, 7].filter((n) => vp(m, n));
+  const level = (d) => {
+    const a = plan.care ? diff(d, parse(plan.care.to)) : 0, x = a > 0 ? a : diff(d, parse(plan.start)) + 1;
+    return a > 0 && x < 15 ? 3 : x < 15 ? 0 : x < 29 ? 1 : 2;
+  };
   const doneOn = (m, s) => {
     const v = m["o" + s.day];
     return v === true ? s.day : v || 0;
   };
   const moved = (d) => {
     const m = M(d), n = wd(d);
-    return !!m["d" + n + "_bev"] || !!m.v && m.vday === n || five().some((s) => doneOn(m, s) === n);
+    return !!m["d" + n + "_bev"] || vg(m, n) || five().some((s) => doneOn(m, s) === n);
   };
   const met = (m, n, h) => h.count ? (+m["d" + n + "_" + h.id] || 0) >= h.count : !!m["d" + n + "_" + h.id];
-  const score = (d) => (moved(d) ? 1 : 0) + daily(d).filter((h) => met(M(d), wd(d), h)).length;
-  const max = (d) => 1 + daily(d).length;
+  const score = (d) => (!care(d) && moved(d) ? 1 : 0) + daily(d).filter((h) => met(M(d), wd(d), h)).length;
+  const max = (d) => (care(d) ? 0 : 1) + daily(d).length;
   const WIN = ["Full pott. Sofaen er din.", "Hel dag. Hvem er du, og hvor er sofagrisen?", "Alt er gjort. Du har lov til å være litt uutholdelig om det.", "Hel dag. Kjøkkenbenken er rørt.", "Ferdig. Til og med veggen er imponert."];
-  const ZERO = ["Trappemaskinen har spurt etter deg.", "Vannet drikker ikke seg selv.", "Kjøkkenbenken følger med på deg.", "Null kryss. Det kan bare gå oppover.", "Vektene ligger der du la dem. I fjor."];
+  const ZERO = ["Trappemaskinen har spurt etter deg.", "Vannet drikker ikke seg selv.", "Kjøkkenbenken følger med på deg.", "Null kryss. Det kan bare gå oppover.", "Vektene ligger der du la dem."];
   const pick = (a, d) => a[Math.abs(diff(d, new Date(2026, 11, 30))) % a.length];
   const big = (h, d) => {
-    const a = add(d, 1 - wd(d)), z = parse(h.from || plan.start), k = Math.max(0, Math.round(diff(a, add(z, 1 - wd(z))) / 7));
+    let k = 0;
+    for (let c = parse(h.from || plan.start); diff(d, c) > 0; c = add(c, 1)) if (wd(c) === h.days[0] && !inCare(c)) k++;
     return h.weekly[k % h.weekly.length];
   };
-  let clock = 0;
+  let clock = 0, cday = null;
   const left = () => {
     const x = Math.max(0, Math.round((clock - Date.now()) / 1e3));
     return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0");
@@ -492,16 +574,39 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     if (!clock) return;
     if (Date.now() >= clock) {
       clock = 0;
-      const h = plan.habits.find((x) => x.tasks), k = "d" + wd(today) + "_" + h.id;
-      sel = null;
+      const h = plan.habits.find((x) => x.tasks), k = "d" + wd(cday) + "_" + h.id;
       week = null;
-      if (!M(today)[k]) save2({ [k]: true });
+      sel = iso(cday) === iso(today) ? null : cday;
+      if (!M(cday)[k]) save2({ [k]: true });
+      sel = null;
+      draw2();
       party2();
       return;
     }
     const c = $("clk");
     if (c) c.textContent = left();
   }, 1e3);
+  const lastKg = (d) => {
+    let best = null, bk = "";
+    Object.keys(weeks).forEach((w) => {
+      for (let n = 1; n < 8; n++) {
+        const v = weeks[w]["d" + n + "_kg"], k = iso(add(parse(w), n - 1));
+        if (v && k < iso(d) && k > bk) {
+          bk = k;
+          best = v;
+        }
+      }
+    });
+    return best;
+  };
+  const kgOf = (x, d) => {
+    const t = M(d)["d" + wd(d) + "_kg"] || {}, l = lastKg(d) || {}, o = {};
+    x.kg.forEach((q, i) => {
+      const v = t[i] !== void 0 ? t[i] : l[i];
+      if (v !== void 0) o[i] = v;
+    });
+    return o;
+  };
   const home = () => {
     clearTimeout(back);
     if (sel || week !== null) back = setTimeout(() => {
@@ -524,6 +629,7 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     }
     if (e.target.closest("[data-clk]")) {
       clock = clock ? 0 : Date.now() + 9e5;
+      cday = today;
       draw2();
       return;
     }
@@ -547,23 +653,38 @@ h1{font-size:56px;line-height:1;letter-spacing:-.03em}
     const b = e.target.closest("[data-act]");
     if (!b || !plan) return;
     const a = b.dataset.act, d = cur(), n = wd(d), m = M(d);
-    if (diff(d, today) > 0 && a !== "fri" && !a.startsWith("vd")) {
+    if (diff(d, today) > 0 && a !== "fri" && a !== "form" && !a.startsWith("vd")) {
       err = "Pent forsøk. Den dagen har ikke vært ennå.";
       draw2();
       err = "";
       return;
     }
     if (a.startsWith("ses")) {
-      const x = five().find((s) => s.day === +a.slice(3));
-      save2({ ["o" + x.day]: doneOn(m, x) ? false : n });
+      const x = five().find((s) => s.day === +a.slice(3)), dn = doneOn(m, x), q = { ["o" + x.day]: dn ? false : n };
+      if (x.kg && !dn) {
+        const v2 = kgOf(x, d);
+        if (Object.keys(v2).length) q["d" + n + "_kg"] = v2;
+      }
+      save2(q);
+    } else if (a.startsWith("kg_")) {
+      const x = five().find((z) => z.kg), v2 = Object.assign({}, kgOf(x, d)), i = a.slice(3);
+      v2[i] = Math.max(0, (v2[i] || 0) + +b.dataset.by);
+      save2({ ["d" + n + "_kg"]: v2 });
     } else if (a === "bev") {
-      if (m.v && m.vday === n && !m["d" + n + "_bev"]) return;
+      if (vg(m, n) && !m["d" + n + "_bev"]) return;
       save2({ ["d" + n + "_bev"]: !m["d" + n + "_bev"] });
     } else if (a === "fri") save2({ ["d" + n + "_fri"]: !m["d" + n + "_fri"] });
-    else if (a === "v") save2({ v: !m.v });
+    else if (a === "form") save2({ ["d" + n + "_form"]: !m["d" + n + "_form"] });
+    else if (a === "v") save2({ ["vg" + n]: !vg(m, n) });
     else if (a.startsWith("vd")) {
       const x = +a.slice(2);
-      save2(m.vday === x ? { vday: 0, v: false } : { vday: x, v: false });
+      if (!vp(m, x) && vn(m).length > 1) {
+        err = "To er nok. Fjern en av dagene først.";
+        draw2();
+        err = "";
+        return;
+      }
+      save2({ ["vp" + x]: !vp(m, x), ["vg" + x]: false });
     } else if (a.startsWith("c_")) {
       const k = "d" + n + "_" + a.slice(2), x = +b.dataset.n;
       save2({ [k]: (+m[k] || 0) === x ? x - 1 : x });
