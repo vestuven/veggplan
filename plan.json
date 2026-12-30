@@ -1,0 +1,178 @@
+{
+ "habits": [
+  {
+   "detail": "Rett i sekken",
+   "id": "lunsj",
+   "name": "Ta med lunsj",
+   "work": true
+  },
+  {
+   "detail": "Sliten? Fra fryseren teller også",
+   "id": "mat",
+   "name": "Hjemmelaget middag"
+  },
+  {
+   "byDay": [
+    "Badet",
+    "Kjøkkenet",
+    "Klær",
+    "Gulvene",
+    "Stua",
+    "Soverommet",
+    "Gangen"
+   ],
+   "id": "sone",
+   "name": "15 minutter rydding",
+   "tasks": [
+    "Vask, do, speil og gulv",
+    "Komfyr, fronter, søppel og vask",
+    "En maskin, og alt rent i skapet",
+    "Støvsug overalt",
+    "Rydd flater, tørk støv, rist pledd",
+    "Skift på senga, rydd flatene",
+    "Sko, jakker og post. Treningsboden etter økta"
+   ]
+  },
+  {
+   "days": [
+    6
+   ],
+   "from": "2027-01-09",
+   "id": "stor",
+   "must": true,
+   "name": "Ukas storjobb",
+   "weekly": [
+    [
+     "Kjøleskapet",
+     "45 min. Tøm, vask hyllene, kast det gamle"
+    ],
+    [
+     "Klesskapet",
+     "45 min. Gi bort det du ikke bruker"
+    ],
+    [
+     "Dusjen",
+     "45 min. Sluk, fliser og kalk"
+    ],
+    [
+     "Stekeovnen",
+     "45 min. Ovn, plater og avtrekksvifte"
+    ],
+    [
+     "Under alt",
+     "45 min. Under seng, sofa og skap"
+    ],
+    [
+     "Kjøkkenskapene",
+     "45 min. Tøm, tørk ut, kast dobbelt"
+    ],
+    [
+     "Papirer",
+     "45 min. Post, kvitteringer og ledninger"
+    ],
+    [
+     "Vinduene",
+     "45 min. Glass, karmer og lister"
+    ],
+    [
+     "Fryseren",
+     "45 min. Avrim, sorter og tell opp"
+    ],
+    [
+     "Gulvvask",
+     "45 min. Alle rom, også i hjørnene"
+    ]
+   ]
+  },
+  {
+   "detail": "Før du legger deg",
+   "id": "benk",
+   "name": "Tom kjøkkenbenk"
+  },
+  {
+   "days": [
+    7
+   ],
+   "detail": "Så er uka klar",
+   "id": "handle",
+   "name": "Planlegg fire middager og handle"
+  },
+  {
+   "days": [
+    7
+   ],
+   "frys": true,
+   "id": "frys",
+   "name": "Fyll fryseren"
+  },
+  {
+   "count": 5,
+   "id": "vann",
+   "liter": 0.5,
+   "name": "Vann"
+  }
+ ],
+ "move": {
+  "detail": "Eller noe annet som får deg i bevegelse",
+  "name": "30 minutter gåtur"
+ },
+ "off": [],
+ "sessions": [
+  {
+   "day": 1,
+   "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
+   "levels": [
+    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
+    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
+    "Hele sirkelen, og gi litt ekstra på de siste repetisjonene."
+   ],
+   "name": "AI-styrke på SATS",
+   "short": "AI-styrke"
+  },
+  {
+   "day": 2,
+   "easy": "15 min i rolig tempo. Du får krysset likevel.",
+   "levels": [
+    "15 til 20 min. Bytt mellom 1 min raskt og 1 min rolig.",
+    "25 min. Bytt mellom 1 min raskt og 1 min rolig.",
+    "30 min. Bytt mellom 2 min raskt og 1 min rolig."
+   ],
+   "name": "Trappemaskin, intervaller",
+   "short": "Trapp"
+  },
+  {
+   "day": 4,
+   "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
+   "levels": [
+    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
+    "Hele sirkelen. Rekker du ikke SATS, tar du 30 min frivekter hjemme.",
+    "Hele sirkelen, og gi litt ekstra på de siste repetisjonene."
+   ],
+   "name": "AI-styrke på SATS",
+   "short": "AI-styrke"
+  },
+  {
+   "day": 6,
+   "easy": "15 min med lette vekter. Du får krysset likevel.",
+   "levels": [
+    "15 til 30 min. Knebøy, roing, press og markløft.",
+    "30 min. Knebøy, roing, press og markløft, 3 runder.",
+    "40 min. Samme øvelser, tyngre vekter, 4 runder."
+   ],
+   "name": "Frivekter i treningsboden",
+   "short": "Vekter"
+  },
+  {
+   "day": 7,
+   "easy": "Gå en rolig tur på 30 min. Du får krysset likevel.",
+   "levels": [
+    "15 til 30 min i jevnt tempo. Du skal kunne snakke.",
+    "30 min i jevnt tempo. Du skal kunne snakke.",
+    "40 min i jevnt tempo. Du skal kunne snakke."
+   ],
+   "name": "Trappemaskin, rolig",
+   "short": "Trapp"
+  }
+ ],
+ "start": "2026-12-31"
+}

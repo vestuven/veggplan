@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<title>Veggplanen min</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--a:#fafafa;--b:#1a1a1a;--c:#1a1a1a;--d:#e2e2e2;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--a);color:var(--b);font:500 17px/1.35 "Familjen Grotesk",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;text-align:left;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+h1,h2,p{margin:0}
+h2{font-size:22px;line-height:1.2}
+small,.q{font-size:15px;opacity:.78}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+main>section{padding:24px 32px;display:flex;flex-direction:column}
+#now{gap:4px}
+h1{font-size:56px;line-height:1;letter-spacing:-.03em}
+#nav{display:flex;margin-bottom:8px}#nav button{flex:1;min-height:44px;border-radius:12px;background:var(--d);text-align:center;font-size:15px}
+#nav [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}
+.day .t{margin-left:auto;flex:none;font-size:15px;text-align:right}.day.now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.fut .box{border-style:dashed;opacity:.55}.fut .gl{opacity:.55}
+#note{font-size:17px;padding-top:6px}
+#list{flex:1;display:flex;flex-direction:column;margin-top:12px}
+.row{flex:1;min-height:62px;max-height:112px;display:flex;align-items:center;width:100%;border-top:1.5px solid var(--d);padding:8px 0}
+.row b{display:block;font-size:22px;line-height:1.2}
+.row small{display:block}
+.box{flex:none;width:46px;height:46px;border:3px solid var(--b);border-radius:13px;display:grid;place-items:center;transition:background .2s}
+.box svg{width:28px;height:28px;fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+[aria-pressed=true]>.box{background:var(--c);border-color:var(--c)}
+[aria-pressed=true]>.box svg{opacity:1}
+.lm{flex:1;display:flex;align-items:center;min-height:46px}.lc{flex:none;display:flex;flex-direction:column}
+.lc #clk{min-height:46px;min-width:96px;font-size:15px;font-variant-numeric:tabular-nums}.lc button{background:var(--d);border-radius:9px;min-height:32px;padding:0 12px;font-size:14px;text-align:center}.lc [aria-pressed=true]{background:var(--c);color:var(--on);font-weight:700}.fut .lc{opacity:.55}
+.cups{justify-content:space-between;gap:10px}.gl{display:flex;flex:none}
+.gl button{width:36px;height:46px;display:grid;place-items:center}.gl i{width:26px;height:36px;border:3px solid var(--b);border-top-width:0;border-radius:3px 3px 9px 9px}
+.gl .f i{background:var(--c);border-color:var(--c)}
+#party{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:9}#party i{position:absolute;top:-24px;width:12px;height:20px;border-radius:3px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+.links{display:flex;flex-wrap:wrap}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
+</style>
+<main>
+<section id="now"><div id="nav"><button data-nav="0">I dag</button><button data-nav="1">I morgen</button><button data-nav="w0">Denne uka</button><button data-nav="w1">Neste uke</button></div><p id="date"></p><h1 id="day"></h1><p id="note" role="status">Henter planen …</p>
+<div id="list"></div><div class="links"><button class="link" id="easy" hidden></button><button class="link" id="off" hidden></button></div></section>
+<style>
+#side{border-top:1.5px solid var(--d)}
+#wx{display:flex;align-items:center}
+#wx svg{flex:none;width:84px;height:84px;fill:none;stroke:var(--b);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#wx svg .s{fill:var(--c);stroke:none}#wx svg .c{fill:var(--a)}#wx svg .n{stroke:var(--c)}
+#wt{display:flex}#wt small{display:block;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.2}
+#wt{font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+#wd{font-size:18px;line-height:1.25;padding-top:2px}
+#head{display:flex;justify-content:space-between;align-items:center}
+#cbtn{display:flex;align-items:center;min-height:44px}
+#cbtn i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+#grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+#grid button{padding:0 0 100%;height:0;border-radius:22%;background:var(--d);position:relative;overflow:hidden}
+#grid .h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--c)}
+#grid .f{background:var(--c)}
+#grid .t{box-shadow:0 0 0 2px var(--a),0 0 0 4.5px var(--b)}
+#grid .s{box-shadow:0 0 0 3px var(--b)}
+#ses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+#ses button{background:var(--d);border-radius:12px;min-height:74px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.2}
+#ses b{display:block;font-size:15px}
+#ses [aria-pressed=true],#days [aria-pressed=true]{background:var(--c);color:var(--on)}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+#days button{background:var(--d);border-radius:12px;min-height:46px;text-align:center;font-size:15px}
+.ph{display:flex;justify-content:space-between;align-items:center}#pdone{background:var(--c);color:var(--on);border-radius:12px;min-height:44px;padding:0 20px;font-weight:700}
+#frys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#frys>div{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--d);border-radius:12px;min-height:56px}
+#frys .low{border:2.5px solid var(--c)}
+#frys button{width:44px;height:52px;text-align:center;font-size:26px;font-weight:700}
+#frys p{text-align:center;font-size:13px;line-height:1.15}#frys b{display:block;font-size:22px}
+#pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#pal button{display:flex;align-items:center;min-height:52px;padding:6px 12px;border-radius:12px;font-size:15px;line-height:1.15;border:1.5px solid var(--d)}
+#pal [aria-pressed=true]{outline:3px solid var(--b)}
+#pal i{flex:none;width:22px;height:22px;border-radius:7px}
+@media(min-width:640px) and (max-width:799px){#side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding-top:18px;padding-bottom:18px}#side>:nth-child(-n+3){grid-column:1/-1}#pal{grid-template-columns:repeat(4,minmax(0,1fr))}#frys{align-self:end}#grid{grid-template-columns:repeat(25,minmax(0,1fr))}#ses,#days{gap:4px}#ses button{padding:8px 2px}#ses button,#ses b{font-size:13px}}
+@media(min-width:800px){main{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}#side{border-top:0;border-left:1.5px solid var(--d)}#now,#side{padding-top:16px;padding-bottom:16px}#list{margin-top:8px}.row{min-height:51px;padding:3px 0}.box{width:42px;height:42px}.link{min-height:40px}#ses button{min-height:64px}#days{margin:8px 0 4px}#grid{margin:8px 0 6px}}
+</style>
+<section id="side">
+<div id="wx" hidden><svg id="wi" viewBox="0 0 64 64" aria-hidden="true"></svg><div><p id="wt"></p><p id="wd"></p><p id="wk" class="q"></p></div></div>
+<div id="pbox" hidden><div class="ph"><h2>Prøv farger</h2><button id="pdone">Ferdig</button></div><p class="q">Trykk så mye du vil. Den siste blir stående.</p><div id="pal"></div></div>
+<div><div id="head"><h2 id="cnt"></h2><button id="cbtn" aria-expanded="false"><i></i>Farger</button></div><div id="grid"></div><p id="goal" class="q"></p></div>
+<div><h2 id="sum"></h2><div id="ses"></div></div>
+<div><h2>Gruppetime med venninner</h2><div id="days"></div><p id="vtxt" class="q"></p></div>
+<div id="frys" role="group" aria-label="I fryseren"></div>
+</section>
+</main><style>
+#side>*+*{margin-top:12px}.links>*{margin-right:24px}#nav button+button{margin-left:6px}.row>.box,.lm>.box{margin-right:16px}
+.lun>.lm{margin-right:10px}.lc>*+*{margin-top:4px}.gl>*+*{margin-left:2px}#cbtn i{margin-right:8px}#wx svg{margin-right:18px}#wt>*+*{margin-left:28px}
+#pal i{margin-right:10px}#now>*+*{margin-top:4px}main{min-height:100vh}
+#del{margin-top:16px}#del input{display:block;width:100%;height:46px;margin-top:8px;padding:0 12px;font:inherit;font-size:16px;border:1.5px solid var(--d);border-radius:12px;background:#fff;color:#222}
+#con{margin-top:8px;min-height:44px;padding:0 20px;border-radius:12px;background:var(--c);color:var(--on)}</style>
+<script>(function() {
+  var KEY = "veggplan1", subs = [], S;
+  try {
+    S = JSON.parse(localStorage.getItem(KEY)) || {};
+  } catch (e) {
+    S = {};
+  }
+  S.docs = S.docs || {};
+  if (!S.docs["plan/look"]) S.docs["plan/look"] = { name: "Lin og støvrosa" };
+  S.gh = S.gh || null;
+  function keep() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {
+    }
+  }
+  function snap(p) {
+    return { id: p.split("/")[1], exists: p in S.docs, data: function() {
+      return S.docs[p];
+    }, metadata: { fromCache: false } };
+  }
+  function fire(p) {
+    subs.forEach(function(s) {
+      if (s.p === p || p.indexOf(s.p + "/") === 0) s.f();
+    });
+  }
+  function put(p, d, mine2) {
+    S.docs[p] = d;
+    if (mine2) {
+      S.dirty = true;
+    }
+    keep();
+    fire(p);
+    if (mine2) later();
+  }
+  function doc(p) {
+    return {
+      onSnapshot: function(f) {
+        subs.push({ p, f: function() {
+          f(snap(p));
+        } });
+        setTimeout(function() {
+          f(snap(p));
+        }, 0);
+      },
+      set: function(d) {
+        put(p, d, true);
+        return Promise.resolve();
+      },
+      update: function(d) {
+        put(p, Object.assign({}, S.docs[p], d), true);
+        return Promise.resolve();
+      }
+    };
+  }
+  var DB = { collection: function(c) {
+    return {
+      doc: function(i) {
+        return doc(c + "/" + i);
+      },
+      onSnapshot: function(f) {
+        var g = function() {
+          f({ docs: Object.keys(S.docs).filter(function(k) {
+            return k.indexOf(c + "/") === 0;
+          }).map(snap), metadata: { fromCache: false } });
+        };
+        subs.push({ p: c, f: g });
+        setTimeout(g, 0);
+      }
+    };
+  } };
+  window.claude = { use: function(n) {
+    return Promise.resolve(n === "db" ? DB : null);
+  } };
+  function plan() {
+    fetch("plan.json?t=" + Date.now()).then(function(r) {
+      if (!r.ok) throw 0;
+      return r.json();
+    }).then(function(d) {
+      if (JSON.stringify(d) !== JSON.stringify(S.docs["plan/current"])) put("plan/current", d);
+    }).catch(function() {
+    });
+  }
+  var CODE = { 0: "sunny", 1: "mostly_clear", 2: "partly_cloudy", 3: "cloudy", 45: "fog", 48: "fog", 51: "drizzle", 53: "drizzle", 55: "drizzle", 56: "sleet", 57: "sleet", 61: "rain", 63: "rain", 65: "rain", 66: "sleet", 67: "sleet", 71: "snow", 73: "snow", 75: "snow", 77: "snow", 80: "rain", 81: "rain", 82: "rain", 85: "snow", 86: "snow", 95: "thunderstorm", 96: "thunderstorm", 99: "thunderstorm" };
+  function weather() {
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&current=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FOslo&forecast_days=14").then(function(r) {
+      if (!r.ok) throw 0;
+      return r.json();
+    }).then(function(j) {
+      var d = j.daily;
+      put("vaer/oslo", { updated: (/* @__PURE__ */ new Date()).toISOString(), temp: j.current.temperature_2m, days: d.time.map(function(t, i) {
+        return { date: t, high: d.temperature_2m_max[i], low: d.temperature_2m_min[i], cond: CODE[d.weather_code[i]] || "cloudy", mm: d.precipitation_sum[i] || 0 };
+      }) });
+    }).catch(function() {
+    });
+  }
+  var timer = null, running = false, state = "";
+  function say(t) {
+    state = t;
+    var e = document.getElementById("sync");
+    if (e) e.textContent = t;
+  }
+  function later() {
+    clearTimeout(timer);
+    timer = setTimeout(push, 4e3);
+  }
+  function api(m, b) {
+    return fetch("https://api.github.com/repos/" + S.gh.repo + "/contents/kryss.json" + (m === "GET" ? "?t=" + Date.now() : ""), { method: m, headers: { Authorization: "token " + S.gh.token, Accept: "application/vnd.github+json" }, body: b });
+  }
+  function sha() {
+    return api("GET").then(function(r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw r.status;
+      return r.json();
+    });
+  }
+  function mine() {
+    var o = {};
+    Object.keys(S.docs).forEach(function(k) {
+      if (/^(weeks|fryser)\//.test(k) || k === "plan/look") o[k] = S.docs[k];
+    });
+    return o;
+  }
+  function push() {
+    if (!S.gh || !S.dirty || running) return;
+    running = true;
+    S.dirty = false;
+    keep();
+    sha().then(function(f) {
+      var b = { message: "Kryss fra veggen", content: btoa(unescape(encodeURIComponent(JSON.stringify(mine(), null, 1)))) };
+      if (f) b.sha = f.sha;
+      return api("PUT", JSON.stringify(b));
+    }).then(function(r) {
+      if (!r.ok) throw r.status;
+      say("Kryssene er delt " + (/* @__PURE__ */ new Date()).toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" }));
+    }).catch(function(e) {
+      S.dirty = true;
+      keep();
+      say(e === 401 || e === 403 || e === 404 ? "Får ikke delt kryssene. Sjekk nøkkelen." : "Ikke delt ennå. Prøver igjen.");
+    }).then(function() {
+      running = false;
+    });
+  }
+  function connect(repo, token) {
+    S.gh = { repo, token };
+    return sha().then(function(f) {
+      if (f) {
+        var old = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\s/g, "")))));
+        Object.keys(old).forEach(function(k) {
+          if (!(k in S.docs)) S.docs[k] = old[k];
+          else if (k.indexOf("weeks/") === 0) S.docs[k] = Object.assign({}, old[k], S.docs[k]);
+        });
+      }
+      S.dirty = true;
+      keep();
+      Object.keys(S.docs).forEach(fire);
+      push();
+    }, function(e) {
+      S.gh = null;
+      throw e;
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    var box = document.getElementById("pbox"), d = document.createElement("div");
+    d.id = "del";
+    d.innerHTML = '<h2>Del kryssene med Claude</h2><p id="sync" class="q"></p><input id="repo" placeholder="brukernavn/veggplan-data" autocapitalize="off" autocorrect="off" aria-label="Lager på GitHub"><input id="tok" type="password" placeholder="Nøkkel" autocapitalize="off" aria-label="Nøkkel"><button id="con">Koble til</button><p class="q">Vær: Open-Meteo.com</p>';
+    box.appendChild(d);
+    if (S.gh) document.getElementById("repo").value = S.gh.repo;
+    say(S.gh ? "Koblet til " + S.gh.repo : "Ikke koblet til. Kryssene ligger bare på denne iPaden.");
+    document.getElementById("con").addEventListener("click", function() {
+      var r = document.getElementById("repo").value.trim(), t = document.getElementById("tok");
+      if (!/^[\w.-]+\/[\w.-]+$/.test(r) || !t.value) {
+        say("Fyll inn begge feltene.");
+        return;
+      }
+      say("Kobler til …");
+      connect(r, t.value.trim()).then(function() {
+        t.value = "";
+        say("Koblet til " + r);
+      }, function() {
+        say("Det virket ikke. Sjekk navnet og nøkkelen.");
+      });
+    });
+  });
+  plan();
+  weather();
+  setInterval(plan, 3e5);
+  setInterval(weather, 36e5);
+  setInterval(push, 6e4);
+  if (S.dirty) later();
+})();
+</script><script>{
+  let party2 = function() {
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const w = document.createElement("div");
+    w.id = "party";
+    w.setAttribute("aria-hidden", "true");
+    w.innerHTML = Array.from({ length: 70 }, (_, i) => '<i style="left:' + Math.random() * 100 + "%;background:var(--" + "cbd"[i % 3] + ");animation-duration:" + (1.8 + Math.random() * 1.8) + "s;animation-delay:" + Math.random() * 0.5 + 's"></i>').join("");
+    document.body.appendChild(w);
+    setTimeout(() => w.remove(), 4500);
+  }, row2 = function(act, on, name, sub) {
+    return '<button class="row" id="r_' + esc(act) + '" data-act="' + esc(act) + '" aria-pressed="' + !!on + '">' + box + "<span><b>" + esc(name) + "</b><small>" + esc(sub) + "</small></span></button>";
+  }, cups2 = function(h, v) {
+    return '<div class="row cups"><span><b>' + esc(h.name) + "</b><small>" + (v >= h.count ? "Målet er nådd" : h.liter ? String(v * h.liter).replace(".", ",") + " av " + String(h.count * h.liter).replace(".", ",") + " liter" : v + " av " + h.count + " glass") + '</small></span><span class="gl">' + Array.from({ length: h.count }, (_, i) => '<button id="c' + i + '" data-act="c_' + esc(h.id) + '" data-n="' + (i + 1) + '" class="' + (i < v ? "f" : "") + '" aria-label="Glass ' + (i + 1) + '" aria-pressed="' + (i < v) + '"><i></i></button>').join("") + "</span></div>";
+  }, lunch2 = function(h, m, n) {
+    const on = m["d" + n + "_" + h.id], k = on && m["d" + n + "_lk"];
+    return '<div class="row lun">' + row2("h_" + h.id, on, h.name, h.detail).replace('class="row"', 'class="lm"') + '<span class="lc">' + [["wraps", "Wrap"], ["rund", "Rundstykke"]].map((x) => '<button id="lk_' + x[0] + '" data-act="lk_' + x[0] + '" aria-pressed="' + (k === x[0]) + '">' + x[1] + "</button>").join("") + "</span></div>";
+  }, tidy2 = function(h, m, d, n) {
+    const on = m["d" + n + "_" + h.id], now = iso(d) === iso(today);
+    return '<div class="row lun">' + row2("h_" + h.id, on, h.byDay[n - 1] + ", 15 minutter", h.tasks[n - 1]).replace('class="row"', 'class="lm"') + (on || !now ? "" : '<span class="lc"><button id="clk" data-clk="' + esc(h.id) + '" aria-pressed="' + !!clock + '">' + (clock ? left() : "Start klokka") + "</button></span>") + "</div>";
+  }, draw2 = function() {
+    const d = cur(), n = wd(d);
+    $("day").textContent = week === null ? DAYS[n - 1] : week ? "Neste uke" : "Denne uka";
+    document.querySelectorAll("#nav button").forEach((b) => {
+      const k = b.dataset.nav, o = week === null ? diff(d, today) : null;
+      b.setAttribute("aria-pressed", k === "w" + week || o !== null && k === String(o));
+    });
+    const dm = (x) => x.toLocaleDateString("nb-NO", { day: "numeric", month: "long" }), mo = add(d, 1 - n);
+    $("date").textContent = week === null ? dm(d) : dm(mo) + " til " + dm(add(mo, 6));
+    if (!plan) return;
+    const m = M(d), st = parse(plan.start), no = diff(today, st) + 1, nd = diff(d, st) + 1, ph = nd < 15 ? 0 : nd < 29 ? 1 : 2, ahead = diff(d, today) > 0;
+    const s = five().find((x) => x.day === n), sd = s ? doneOn(m, s) : 0;
+    const here = five().find((x) => doneOn(m, x) === n);
+    const show = here || (s && !sd ? s : null);
+    let h = show ? row2("ses" + show.day, !!here, show.name, easy && show.easy ? show.easy : show.levels[ph]) : row2("bev", moved(d), plan.move.name, plan.move.detail);
+    if (m.vday === n) h += row2("v", m.v, "Gruppetime med venninner", "Teller som dagens bevegelse");
+    h += daily(d).filter((x) => !x.count).map((x) => x.work ? lunch2(x, m, n) : x.tasks ? tidy2(x, m, d, n) : x.weekly ? row2("h_" + x.id, m["d" + n + "_" + x.id], "Ukas storjobb: " + big(x, d)[0], big(x, d)[1]) : row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.byDay ? x.byDay[n - 1] : x.detail)).join("");
+    h += plan.habits.filter((x) => x.days && !x.must && x.days.includes(n)).map((x) => row2("h_" + x.id, m["d" + n + "_" + x.id], x.name, x.frys ? !fr ? "Wraps eller rundstykker" : stock() >= 12 ? stock() + " igjen. Du kan stå over denne uka" : stock() + " igjen. Lag det du har minst av" : x.detail)).join("");
+    h += daily(d).filter((x) => x.count).map((x) => cups2(x, +m["d" + n + "_" + x.id] || 0)).join("");
+    if (week !== null) h = DAYS.map((_, i) => {
+      const c = add(mo, i), mm = M(c), x = five().find((z2) => z2.day === i + 1), w = wx && wx.days && wx.days.find((z2) => z2.date === iso(c)), z = plan.habits.find((q) => q.byDay);
+      const extra = plan.habits.filter((q) => q.days && q.days.includes(i + 1) && (!q.from || iso(c) >= q.from)).map((q) => q.frys ? "fyll fryseren" : q.weekly ? "storjobb: " + big(q, c)[0].toLowerCase() : q.id === "handle" ? "handle" : q.name.toLowerCase());
+      const sub = [z ? "Rydd: " + z.byDay[i].toLowerCase() : "", plan.habits.some((q) => q.work) && works(c) ? "lunsj" : "", mm.vday === i + 1 ? "gruppetime med venninner" : ""].concat(extra).filter(Boolean).join(", ");
+      return '<button class="row day' + (iso(c) === iso(today) ? " now" : "") + '" data-go="' + iso(c) + '"><span><b>' + DAYS[i] + ": " + esc(x ? x.name : "gåtur") + "</b><small>" + esc(sub) + "</small></span>" + (w ? '<span class="t">' + deg(w.high) + " / " + deg(w.low) + "</span>" : "") + "</button>";
+    }).join("");
+    $("list").className = ahead && week === null ? "fut" : "";
+    $("list").innerHTML = h;
+    $("easy").hidden = week !== null || !(show && show.easy && !here);
+    $("easy").textContent = easy ? "Vis vanlig økt" : "Lite krefter i dag? Vis rolig økt";
+    $("off").hidden = !canWork(d) || !plan.habits.some((x) => x.work);
+    $("off").dataset.act = "fri";
+    $("off").textContent = works(d) ? "Fri i dag? Ta bort lunsj" : "Jobb likevel? Ta med lunsj";
+    if (week !== null) $("off").hidden = true;
+    const isNow = week === null && iso(d) === iso(today), y = add(today, -1), sc = score(d);
+    $("note").textContent = err || (!ready ? "Henter kryssene …" : week !== null ? "Trykk på en dag for å se hele lista." : ahead ? "Slik blir dagen. Kryssene åpner når den er her." : sc >= max(d) ? pick(WIN, d) : isNow && no > 1 && no <= N && score(y) < max(y) && sc === 0 ? "I går glapp det. Ingen så det, bortsett fra veggen. I dag må alle " + max(d) + " sitte." : sc === 0 ? pick(ZERO, d) : sc === max(d) - 1 ? "En igjen. Ikke sett deg i sofaen nå." : sc + " av " + max(d) + " er gjort");
+    $("cnt").textContent = no < 1 ? "Dag 1 er om " + (1 - no) + (no === 0 ? " dag" : " dager") : no > N ? "75 dager er ferdig" : "Dag " + no + " av " + N;
+    let full = 0;
+    $("grid").innerHTML = Array.from({ length: N }, (_, i) => {
+      const c = add(st, i), fut = diff(c, today) > 0, q = fut ? 0 : score(c), f = q >= max(c);
+      if (f) full++;
+      return '<button data-day="' + i + '" id="g' + i + '" class="' + (f ? "f" : q >= max(c) / 2 ? "h" : "") + (i === no - 1 ? " t" : "") + (week === null && !isNow && iso(c) === iso(d) ? " s" : "") + '" aria-label="Dag ' + (i + 1) + (f ? ", hel" : q >= max(c) / 2 ? ", halv" : "") + '"></button>';
+    }).join("");
+    const left2 = GOAL - full, rest = N - Math.max(0, no - 1);
+    $("goal").textContent = full >= GOAL ? full + " hele dager. Målet er nådd!" : full + (full === 1 ? " hel dag" : " hele dager") + ". Målet er " + GOAL + (no > 1 && left2 > rest ? ", og det går ikke lenger. Se hvor nær du kommer." : ".");
+    const mon = add(d, 1 - n), t = five().filter((x) => doneOn(m, x) || diff(add(mon, x.day - 1), st) >= 0 || diff(mon, st) < -6), got = t.filter((x) => doneOn(m, x)).length;
+    $("sum").textContent = got >= t.length ? "Alle " + t.length + " øktene er gjort" : got + " av " + t.length + " økter " + (wk(d) === wk(today) ? "denne uka" : ahead ? diff(mo, today) < 8 ? "neste uke" : "den uka" : "den uka");
+    $("ses").innerHTML = t.map((x) => {
+      const v = doneOn(m, x);
+      return '<button id="s' + x.day + '" data-act="ses' + x.day + '" aria-pressed="' + !!v + '"><b>' + esc(x.short) + "</b>" + DAYS[(v || x.day) - 1].slice(0, 3) + (v ? ", gjort" : "") + "</button>";
+    }).join("");
+    $("days").innerHTML = DAYS.map((x, i) => '<button id="v' + (i + 1) + '" data-act="vd' + (i + 1) + '" aria-label="' + x + '" aria-pressed="' + (m.vday === i + 1) + '">' + x.slice(0, 2) + "</button>").join("");
+    $("vtxt").textContent = m.vday ? m.v ? "Gjort på " + DAYS[m.vday - 1].toLowerCase() + "." : DAYS[m.vday - 1] + ". Trykk på dagen igjen for å fjerne den." : "Velg dag når dere har avtalt. Kommer i tillegg.";
+    weather2();
+  }, save2 = function(patch) {
+    if (!db || !ready) {
+      err = "Kryssene er ikke lastet ennå. Prøv igjen om litt.";
+      draw2();
+      return;
+    }
+    const k = wk(cur()), was = weeks[k] || {}, old = {};
+    Object.keys(patch).forEach((x) => old[x] = was[x] === void 0 ? false : was[x]);
+    const fresh = !weeks[k], D = cur(), b4 = score(D), bm = max(D), wd5 = () => five().every((x) => doneOn(M(D), x)), w4 = wd5();
+    weeks[k] = Object.assign({}, was, patch);
+    err = "";
+    if (b4 < bm && score(D) >= max(D) && !Object.keys(patch).some((x) => x.endsWith("_fri")) || !w4 && wd5()) party2();
+    const f = document.activeElement && document.activeElement.id;
+    draw2();
+    if (f && $(f)) $(f).focus({ preventScroll: true });
+    busy = busy.then(async () => {
+      const ref = db.collection("weeks").doc(k);
+      try {
+        if (fresh) await ref.set(patch);
+        else await ref.update(patch);
+      } catch (e) {
+        weeks[k] = Object.assign({}, weeks[k], old);
+        err = "Ikke lagret. Sjekk nettet og prøv igjen.";
+        draw2();
+      }
+    });
+  }, freezer2 = function() {
+    $("frys").innerHTML = FR.map((x) => {
+      const n = fr ? +fr[x[0]] || 0 : 0;
+      return '<div class="' + (fr && n < LOW ? "low" : "") + '"><button id="fm_' + x[0] + '" data-fr="' + x[0] + '" data-by="-1" aria-label="En færre ' + x[1] + '">−</button><p><b>' + (fr ? n : "?") + "</b>" + x[1] + '</p><button id="fp_' + x[0] + '" data-fr="' + x[0] + '" data-by="1" aria-label="En til ' + x[1] + '">+</button></div>';
+    }).join("");
+  }, putFr2 = function(now) {
+    const old = fr;
+    fr = now;
+    freezer2();
+    busy = busy.then(async () => {
+      try {
+        await db.collection("fryser").doc("lager").set(now);
+      } catch (x) {
+        fr = old;
+        err = "Ikke lagret. Sjekk nettet og prøv igjen.";
+        freezer2();
+        draw2();
+      }
+    });
+  }, weather2 = function() {
+    const wdy = week === null ? cur() : today, x = wx && wx.days && wx.days.find((y) => y.date === iso(wdy));
+    $("wx").hidden = !x;
+    if (!x) return;
+    const c = WX[x.cond] ? x.cond : "cloudy", lo = deg(x.low), hi = deg(x.high), u = new Date(wx.updated);
+    $("wi").innerHTML = WX[c][1];
+    $("wt").innerHTML = "<span><small>Høyest</small>" + hi + "</span><span><small>Lavest</small>" + lo + "</span>";
+    const fresh = iso(wdy) === iso(today) && iso(u) === iso(today) && typeof wx.temp === "number";
+    $("wd").textContent = WX[c][0] + (fresh ? ". " + deg(wx.temp) + " ute kl. " + String(u.getHours()).padStart(2, "0") + "." + String(u.getMinutes()).padStart(2, "0") : "");
+    $("wk").textContent = wear(x, c) + (diff(today, u) > 1 ? ". Varselet er " + diff(today, u) + " dager gammelt" : "");
+  }, paint2 = function() {
+    const p = PAL.find((x) => x[0] === look) || NONE, r = document.documentElement.style;
+    ["--a", "--b", "--c", "--d", "--on"].forEach((k, i) => r.setProperty(k, p[i + 1]));
+    $("pal").innerHTML = PAL.map((x, i) => '<button id="p' + i + '" aria-pressed="' + (x === p) + '" style="background:' + x[1] + ";color:" + x[2] + '"><i style="background:' + x[3] + '"></i>' + x[0] + "</button>").join("");
+  };
+  var party = party2, row = row2, cups = cups2, lunch = lunch2, tidy = tidy2, draw = draw2, save = save2, freezer = freezer2, putFr = putFr2, weather = weather2, paint = paint2;
+  const $ = (i) => document.getElementById(i);
+  const PAL = [
+    ["Lin og lavendel", "#f2ebe3", "#2b2338", "#8a74c9", "#ddd3cf", "#1d1530"],
+    ["Lin og burgunder", "#f2ebe3", "#33141c", "#7c2036", "#ddd0c4", "#fff"],
+    ["Lavendel og burgunder", "#e9e3f3", "#2f1420", "#7c2036", "#d2c8e2", "#fff"],
+    ["Rosa og burgunder", "#f3e2e1", "#3a121d", "#8a2340", "#e2c9c9", "#fff"],
+    ["Lin og aubergine", "#f1ebe4", "#2a1830", "#5b2a5e", "#dbd1d0", "#fff"],
+    ["Lin og oliven", "#f0ebdf", "#26281a", "#666a2e", "#d9d3bf", "#fff"],
+    ["Lin og blekkblå", "#f2ebe3", "#17203a", "#2c3f7a", "#d9d0c8", "#fff"],
+    ["Lavendel og aubergine", "#eae4f4", "#2a1830", "#5b2a5e", "#d4cae4", "#fff"],
+    ["Lavendel og mokka", "#e8e2f0", "#2e2320", "#6b4a3a", "#d3cadf", "#fff"],
+    ["Lin og støvrosa", "#f2ebe3", "#3a2228", "#b5657a", "#dfd2cb", "#1f0a10"],
+    ["Smørgul og burgunder", "#f7ecc9", "#33141c", "#7c2036", "#e6d8ae", "#fff"],
+    ["Isblå og burgunder", "#dfe8ee", "#33141c", "#7c2036", "#c6d4dd", "#fff"],
+    ["Burgunder og lavendel, mørk", "#2a0f18", "#f7ebf0", "#c3aef2", "#4a2432", "#241030"],
+    ["Aubergine og rosa, mørk", "#24122a", "#f8e9ef", "#f0a6bd", "#432a4a", "#24122a"],
+    ["Espresso og lin, mørk", "#2a211c", "#f2ebe3", "#dcc09a", "#463a32", "#2a211c"]
+  ];
+  const NONE = ["", "#fafafa", "#1a1a1a", "#1a1a1a", "#e2e2e2", "#fff"];
+  const DAYS = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
+  const N = 75, GOAL = 60;
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const parse = (s) => {
+    const a = s.split("-");
+    return new Date(+a[0], a[1] - 1, +a[2]);
+  };
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const diff = (a, b) => Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 864e5);
+  const wd = (d) => (d.getDay() + 6) % 7 + 1;
+  const wk = (d) => iso(add(d, 1 - wd(d)));
+  const box = '<span class="box"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></span>';
+  let db = null, plan = null, weeks = {}, ready = false, easy = false, err = "", today = /* @__PURE__ */ new Date(), sel = null, back = null, busy = Promise.resolve();
+  let week = null;
+  const cur = () => week === 1 ? add(today, 8 - wd(today)) : week === 0 ? today : sel || today;
+  const M = (d) => weeks[wk(d)] || {};
+  const five = () => plan.sessions.filter((s) => !s.bonus);
+  const HOL = ["2027-01-01", "2027-03-25", "2027-03-26", "2027-03-29", "2027-05-06", "2027-05-17", "2026-12-25"];
+  const canWork = (d) => {
+    const k = iso(d);
+    return wd(d) < 6 && !HOL.includes(k) && !(plan.off || []).some((o) => k >= o.from && k <= o.to);
+  };
+  const works = (d) => canWork(d) && !M(d)["d" + wd(d) + "_fri"];
+  const daily = (d) => plan.habits.filter((h) => (!h.days || h.must && h.days.includes(wd(d))) && (!h.work || works(d)) && (!h.from || iso(d) >= h.from));
+  const doneOn = (m, s) => {
+    const v = m["o" + s.day];
+    return v === true ? s.day : v || 0;
+  };
+  const moved = (d) => {
+    const m = M(d), n = wd(d);
+    return !!m["d" + n + "_bev"] || !!m.v && m.vday === n || five().some((s) => doneOn(m, s) === n);
+  };
+  const met = (m, n, h) => h.count ? (+m["d" + n + "_" + h.id] || 0) >= h.count : !!m["d" + n + "_" + h.id];
+  const score = (d) => (moved(d) ? 1 : 0) + daily(d).filter((h) => met(M(d), wd(d), h)).length;
+  const max = (d) => 1 + daily(d).length;
+  const WIN = ["Full pott. Sofaen er din.", "Hel dag. Hvem er du, og hvor er sofagrisen?", "Alt er gjort. Du har lov til å være litt uutholdelig om det.", "Hel dag. Kjøkkenbenken er rørt.", "Ferdig. Til og med veggen er imponert."];
+  const ZERO = ["Trappemaskinen har spurt etter deg.", "Vannet drikker ikke seg selv.", "Kjøkkenbenken følger med på deg.", "Null kryss. Det kan bare gå oppover.", "Vektene ligger der du la dem. I fjor."];
+  const pick = (a, d) => a[Math.abs(diff(d, new Date(2026, 11, 30))) % a.length];
+  const big = (h, d) => {
+    const a = add(d, 1 - wd(d)), z = parse(h.from || plan.start), k = Math.max(0, Math.round(diff(a, add(z, 1 - wd(z))) / 7));
+    return h.weekly[k % h.weekly.length];
+  };
+  let clock = 0;
+  const left = () => {
+    const x = Math.max(0, Math.round((clock - Date.now()) / 1e3));
+    return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0");
+  };
+  setInterval(() => {
+    if (!clock) return;
+    if (Date.now() >= clock) {
+      clock = 0;
+      const h = plan.habits.find((x) => x.tasks), k = "d" + wd(today) + "_" + h.id;
+      sel = null;
+      week = null;
+      if (!M(today)[k]) save2({ [k]: true });
+      party2();
+      return;
+    }
+    const c = $("clk");
+    if (c) c.textContent = left();
+  }, 1e3);
+  const home = () => {
+    clearTimeout(back);
+    if (sel || week !== null) back = setTimeout(() => {
+      sel = null;
+      week = null;
+      draw2();
+    }, 12e4);
+  };
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-day]");
+    if (g) {
+      week = null;
+      const c = add(parse(plan.start), +g.dataset.day);
+      sel = iso(c) === iso(today) ? null : c;
+      easy = false;
+      err = "";
+      home();
+      draw2();
+      return;
+    }
+    if (e.target.closest("[data-clk]")) {
+      clock = clock ? 0 : Date.now() + 9e5;
+      draw2();
+      return;
+    }
+    const v = e.target.closest("[data-nav],[data-go]");
+    if (v) {
+      const k = v.dataset.nav;
+      easy = false;
+      err = "";
+      if (k && k[0] === "w") {
+        week = +k[1];
+        sel = null;
+      } else {
+        const c = k ? add(today, +k) : parse(v.dataset.go);
+        week = null;
+        sel = iso(c) === iso(today) ? null : c;
+      }
+      home();
+      draw2();
+      return;
+    }
+    const b = e.target.closest("[data-act]");
+    if (!b || !plan) return;
+    const a = b.dataset.act, d = cur(), n = wd(d), m = M(d);
+    if (diff(d, today) > 0 && a !== "fri" && !a.startsWith("vd")) {
+      err = "Pent forsøk. Den dagen har ikke vært ennå.";
+      draw2();
+      err = "";
+      return;
+    }
+    if (a.startsWith("ses")) {
+      const x = five().find((s) => s.day === +a.slice(3));
+      save2({ ["o" + x.day]: doneOn(m, x) ? false : n });
+    } else if (a === "bev") {
+      if (m.v && m.vday === n && !m["d" + n + "_bev"]) return;
+      save2({ ["d" + n + "_bev"]: !m["d" + n + "_bev"] });
+    } else if (a === "fri") save2({ ["d" + n + "_fri"]: !m["d" + n + "_fri"] });
+    else if (a === "v") save2({ v: !m.v });
+    else if (a.startsWith("vd")) {
+      const x = +a.slice(2);
+      save2(m.vday === x ? { vday: 0, v: false } : { vday: x, v: false });
+    } else if (a.startsWith("c_")) {
+      const k = "d" + n + "_" + a.slice(2), x = +b.dataset.n;
+      save2({ [k]: (+m[k] || 0) === x ? x - 1 : x });
+    } else if (a.startsWith("lk_") || a.startsWith("h_") && plan.habits.some((h) => h.work && h.id === a.slice(2))) {
+      if (!ready) {
+        save2({});
+        return;
+      }
+      const id = plan.habits.find((h) => h.work).id, p = "d" + n + "_", had = m[p + id] && m[p + "lt"] ? m[p + "lk"] : "", want = a.startsWith("lk_") && !(m[p + id] && m[p + "lk"] === a.slice(3)) ? a.slice(3) : "";
+      const done = a.startsWith("lk_") ? !!want : !m[p + id];
+      let now = fr, took = false;
+      if (fr && frOk) {
+        now = Object.assign({}, fr);
+        if (had) now[had] = (+now[had] || 0) + 1;
+        if (want && (+now[want] || 0) > 0) {
+          now[want]--;
+          took = true;
+        }
+      }
+      if (now && (had || took)) putFr2(now);
+      save2({ [p + id]: done, [p + "lk"]: want, [p + "lt"]: took });
+    } else if (a.startsWith("h_")) {
+      if ((plan.habits.find((h) => h.id === a.slice(2)) || {}).tasks) clock = 0;
+      const k = "d" + n + "_" + a.slice(2);
+      save2({ [k]: !m[k] });
+    }
+  });
+  $("easy").addEventListener("click", () => {
+    easy = !easy;
+    draw2();
+  });
+  let fr = null, frOk = false;
+  const FR = [["wraps", "wraps i frys"], ["rund", "rundstykker i frys"]], LOW = 4;
+  const stock = () => fr ? FR.reduce((n, x) => n + (+fr[x[0]] || 0), 0) : 0;
+  $("frys").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fr]");
+    if (!b) return;
+    if (!frOk) {
+      err = "Fryseren er ikke lastet ennå. Prøv igjen om litt.";
+      draw2();
+      return;
+    }
+    const k = b.dataset.fr, v = Math.max(0, (+(fr || {})[k] || 0) + +b.dataset.by);
+    err = "";
+    putFr2(Object.assign({ wraps: 0, rund: 0 }, fr, { [k]: v }));
+    draw2();
+    $(b.id).focus({ preventScroll: true });
+  });
+  let wx = null;
+  const CLOUD = '<path class="c" d="M18 44a11 11 0 0 1 1-22 15 15 0 0 1 28 3 10 10 0 0 1 0 19z"/>';
+  const SUN = '<circle class="s" cx="32" cy="32" r="13"/><path d="M32 6v7M32 51v7M6 32h7M51 32h7M14 14l5 5M45 45l5 5M50 14l-5 5M19 45l-5 5"/>';
+  const HALF = '<circle class="s" cx="44" cy="20" r="12"/>' + CLOUD;
+  const RAIN = '<path class="n" d="M23 50l-3 8M34 50l-3 8M45 50l-3 8"/>', SNOW = '<path class="n" d="M21 54h.1M32 58h.1M43 54h.1M32 50h.1" style="stroke-width:6"/>', SLEET = '<path class="n" d="M23 50l-3 8M45 50l-3 8"/><path class="n" d="M33 55h.1" style="stroke-width:6"/>';
+  const WX = { sunny: ["Sol", SUN], clear: ["Klart", SUN], mostly_clear: ["For det meste klart", SUN], partly_cloudy: ["Delvis skyet", HALF], cloudy: ["Skyet", CLOUD], fog: ["Tåke", CLOUD + '<path d="M14 52h36M20 59h24"/>'], rain: ["Regn", CLOUD + RAIN], drizzle: ["Yr", CLOUD + RAIN], sleet: ["Sludd", CLOUD + SLEET], snow: ["Snø", CLOUD + SNOW], thunderstorm: ["Torden", CLOUD + '<path class="n" d="M34 46l-6 8h7l-5 8"/>'] };
+  const deg = (x) => String(Math.round(x)).replace("-", "−").replace(/^\u22120$/, "0") + "°";
+  const wear = (x, c) => {
+    const cold = x.low, wet = ["rain", "drizzle", "sleet", "thunderstorm"].includes(c) || (+x.mm || 0) >= 1;
+    const a = cold <= -10 ? "Ull innerst, varm jakke, lue og votter" : cold <= 0 ? "Vinterjakke, lue og votter" : cold <= 8 ? "Jakke og en genser" : cold <= 15 ? "Lett jakke" : "Lett tøy";
+    return a + (wet ? x.high <= 3 ? ". Vanntette sko" : ". Ta med regnjakke" : "");
+  };
+  let look = "";
+  $("pal").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    look = PAL[+b.id.slice(1)][0];
+    paint2();
+    if (db) db.collection("plan").doc("look").set({ name: look }).catch(() => {
+      err = "Fargen ble ikke lagret.";
+      draw2();
+    });
+  });
+  $("pdone").addEventListener("click", () => {
+    $("pbox").hidden = true;
+    $("cbtn").setAttribute("aria-expanded", false);
+    $("cbtn").focus({ preventScroll: true });
+  });
+  $("cbtn").addEventListener("click", () => {
+    const o = $("pbox").hidden;
+    $("pbox").hidden = !o;
+    $("cbtn").setAttribute("aria-expanded", o);
+    if (o) $("pbox").scrollIntoView({ block: "nearest" });
+  });
+  setInterval(() => {
+    const n = /* @__PURE__ */ new Date();
+    if (iso(n) !== iso(today)) {
+      today = n;
+      sel = null;
+      week = null;
+      easy = false;
+      err = "";
+      draw2();
+      weather2();
+    }
+  }, 2e4);
+  paint2();
+  draw2();
+  freezer2();
+  const wait = setTimeout(() => {
+    if (!plan || !ready) $("note").textContent = "Får ikke hentet planen. Sjekk at skjermen er på nett og last siden på nytt.";
+  }, 1e4);
+  const ok = () => {
+    if (plan && ready) clearTimeout(wait);
+  };
+  (async () => {
+    try {
+      db = await window.claude.use("db");
+      if (!db) throw 0;
+      db.collection("plan").doc("current").onSnapshot((s) => {
+        if (s.exists) {
+          plan = s.data();
+          ok();
+          draw2();
+        }
+      }, () => {
+      });
+      db.collection("plan").doc("look").onSnapshot((s) => {
+        if (s.exists) {
+          look = s.data().name;
+          paint2();
+        } else if (!(s.metadata && s.metadata.fromCache)) {
+          $("pbox").hidden = false;
+          $("cbtn").setAttribute("aria-expanded", true);
+        }
+      }, () => {
+      });
+      db.collection("fryser").doc("lager").onSnapshot((s) => {
+        if (!s.exists && s.metadata && s.metadata.fromCache) return;
+        frOk = true;
+        fr = s.exists ? s.data() : null;
+        freezer2();
+        draw2();
+      }, () => {
+      });
+      db.collection("vaer").doc("oslo").onSnapshot((s) => {
+        if (s.exists) {
+          wx = s.data();
+          weather2();
+        }
+      }, () => {
+      });
+      db.collection("weeks").onSnapshot((q) => {
+        if (!q.docs.length && q.metadata && q.metadata.fromCache) return;
+        weeks = {};
+        q.docs.forEach((x) => {
+          weeks[x.id] = x.data();
+        });
+        ready = true;
+        ok();
+        draw2();
+      }, () => {
+        err = "Får ikke hentet kryssene. Last siden på nytt.";
+        draw2();
+      });
+    } catch (e) {
+      $("note").textContent = "Lagringen er ikke tilgjengelig her. Åpne siden mens du er logget inn i Claude.";
+    }
+  })();
+}
+</script></body></html>
